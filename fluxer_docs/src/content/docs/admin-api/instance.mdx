@@ -199,7 +199,7 @@ What accounts have to do before they can interact with other people, and which a
 | dob_missing_cleanup | [date of birth cleanup](#date-of-birth-cleanup-object) object | Deleting accounts created without a date of birth, while `date_of_birth` isn't `off` |
 | inactivity_deletion<sup>6</sup> | [inactivity deletion](#inactivity-deletion-object) object | Deleting accounts nobody has used for a long time |
 
-<sup>1</sup> `ask` asks accounts without one and refuses nothing. `require_new_accounts` refuses most operations to new accounts until they [set one](/http-api/users/current-user/#set-date-of-birth), and `require_all` does the same for every account without one
+<sup>1</sup> `ask` asks accounts without one, lets them [skip it](/http-api/users/current-user/#skip-date-of-birth) and refuses nothing. An account that skips is treated as an adult. `require_new_accounts` refuses most operations to new accounts until they [set one](/http-api/users/current-user/#set-date-of-birth), and `require_all` does the same for every account without one
 
 <sup>2</sup> How the [account tiers](/http-api/users/#account-tiers) apply. `enforced` lets an account that hasn't finished setting up do only things that don't involve other people
 
@@ -508,7 +508,7 @@ Stripe billing for premium. Each `effective_` field gives the value in use.
 
 ### Billing emails
 
-When `billing_emails` is on, turn off the matching Stripe customer emails below, or buyers get two of each.
+When `billing_emails` is on, turn off the matching Stripe customer emails below, or buyers get two of each:
 
 - **Successful payments** and **Refunds**, under Settings > Business > Customer emails > Payments in Stripe
 - **Send emails when card payments fail** and **Send a Stripe-hosted link for customers to confirm their payments when required**, with **Send reminders if payment confirmation isn't completed**, under Revenue recovery > Emails in Stripe
@@ -519,14 +519,14 @@ Gifts redeemed on a paying subscription are Stripe trials, and the instance send
 
 ### Webhook events
 
-The webhook endpoint at `webhook_url` must receive these events for the emails.
+The webhook endpoint at `webhook_url` must receive these events for the emails:
 
 - `invoice.paid`, `invoice.payment_succeeded`, `invoice.payment_failed` and `invoice.payment_action_required`
 - `refund.created`, `refund.updated` and `charge.refunded`
 - `credit_note.created`
 - `customer.subscription.updated` and `customer.subscription.deleted`
 
-Billing itself also needs these events.
+Billing itself also needs these events:
 
 - `checkout.session.*`
 - `customer.subscription.*`
@@ -782,7 +782,7 @@ Merges the body into the saved configuration and returns the [instance configura
 
 #### Changing the issuer
 
-A save that changes the provider ID while accounts are linked to the old one moves those links itself in two cases.
+A save that changes the provider ID while accounts are linked to the old one moves those links itself in two cases:
 
 - Only a trailing `/` changed.
 - It adds an `issuer` whose authorisation endpoint is the one already in use.

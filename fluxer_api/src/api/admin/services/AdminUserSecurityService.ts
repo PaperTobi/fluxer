@@ -17,13 +17,15 @@ import {
 	findHoldingFeatureLimit,
 } from '@app/api/enforcement/FeatureLimitState';
 import type {GuildRepository} from '@app/api/guild/repositories/GuildRepository';
-import {emitAdminAction} from '@app/api/infrastructure/activity/AccountChangeEvents';
+import {emitAdminAction as emitAdminActionActivity} from '@app/api/infrastructure/activity/AccountChangeEvents';
+import {emitAdminAction} from '@app/api/infrastructure/events/DomainEvents';
 import type {UserCacheService} from '@app/api/infrastructure/UserCacheService';
 import {Logger} from '@app/api/Logger';
 import {requireGrantedAdminACLs} from '@app/api/middleware/AdminMiddleware';
 import {getEnforcementDecisionRepository, getInstanceConfigRepository} from '@app/api/middleware/ServiceSingletons';
 import type {AuthSession} from '@app/api/models/AuthSession';
 import {User} from '@app/api/models/User';
+import type {OperatorPassLabsRoleService} from '@app/api/operator_pass/OperatorPassLabsRole';
 import type {StoreEntitlementService} from '@app/api/store_billing/StoreEntitlementService';
 import {isPremiumTieringActive} from '@app/api/stripe/BillingConfigCache';
 import {clearNewConversationLimit} from '@app/api/user/NewConversationLimit';
@@ -35,7 +37,7 @@ import {
 } from '@app/api/user/services/PartialUserChangePropagation';
 import {clearPerksSanitizedFlag, createPremiumClearPatch} from '@app/api/user/UserHelpers';
 import {mapWebAuthnCredentialToResponse} from '@app/api/user/UserMappers';
-import {resolveAssignedTraits} from '@app/api/user/UserTraits';
+import {resolveAssignedTraits, UserTraits} from '@app/api/user/UserTraits';
 import {getIpAddressReverse, getLocationLabelFromIp} from '@app/api/utils/IpUtils';
 import * as RandomUtils from '@app/api/utils/RandomUtils';
 import {resolveSessionClientInfo} from '@app/api/utils/SessionClientIdentity';
@@ -161,6 +163,7 @@ interface AdminUserSecurityServiceDeps {
 	guildRepository: GuildRepository;
 	userCacheService: UserCacheService;
 	storeEntitlementService: StoreEntitlementService;
+	labsRoles: Pick<OperatorPassLabsRoleService, 'resyncLabsRoles'> | null;
 }
 
 function refusePremiumRemoval(message: string, path = 'user_id'): never {
@@ -260,6 +263,9 @@ export class AdminUserSecurityService {
 		}
 		const oldUser = new User({...updatedUser.toRow(), flags: previousFlags});
 		await propagateUserUpdate(userUpdateDeps, oldUser, updatedUser);
+		if (((previousFlags ^ newFlags) & UserFlags.PROFILE_HIDDEN) !== 0n) {
+			await this.deps.labsRoles?.resyncLabsRoles(userId);
+		}
 		await auditService.createAuditLog({
 			adminUserId,
 			targetType: 'user',
@@ -272,7 +278,8 @@ export class AdminUserSecurityService {
 				newFlags,
 			}),
 		});
-		await emitAdminAction(adminUserId, userId, 'update_flags');
+		await emitAdminActionActivity(adminUserId, userId, 'update_flags');
+		emitAdminAction(adminUserId, userId, 'update_flags');
 		return {
 			user: await mapUserToAdminResponse(updatedUser, cacheService, acls),
 		};
@@ -393,20 +400,26 @@ export class AdminUserSecurityService {
 
 	async disableMfa(data: DisableMfaRequest, adminUserId: UserID, auditLogReason: string | null) {
 		const {users: userRepository, botMfaMirror: botMfaMirrorService} = this.deps.apiContext.services;
-		const {auditService, userUpdateDeps} = this.deps;
+		const {apiContext, auditService, userUpdateDeps} = this.deps;
 		const userId = createUserID(data.user_id);
 		const user = await userRepository.findUniqueAssert(userId);
+		const removePasskeys = user.passwordHash === null;
+		const traits = user.traits;
+		if (removePasskeys) traits.delete(UserTraits.PASSKEY);
 		const updatedUser = await userRepository.patchUpsert(
 			userId,
 			{
 				totp_secret: null,
 				authenticator_types: null,
+				traits: traits.size > 0 ? traits : null,
 			},
 			user.toRow(),
 		);
-		if (updatedUser) {
-			await botMfaMirrorService.syncAuthenticatorTypesForOwner(updatedUser);
+		if (removePasskeys) {
+			await userRepository.deleteAllWebAuthnCredentials(userId);
+			await AuthMfa.dispatchWebAuthnCredentialsUpdate(apiContext, userId);
 		}
+		await botMfaMirrorService.syncAuthenticatorTypesForOwner(updatedUser);
 		await userRepository.clearMfaBackupCodes(userId);
 		await propagateUserUpdate(userUpdateDeps, user, updatedUser);
 		await auditService.createAuditLog({
@@ -415,7 +428,7 @@ export class AdminUserSecurityService {
 			targetId: BigInt(userId),
 			action: 'disable_mfa',
 			auditLogReason,
-			metadata: new Map(),
+			metadata: new Map([['removed_passkeys', String(removePasskeys)]]),
 		});
 	}
 
@@ -474,7 +487,7 @@ export class AdminUserSecurityService {
 			metadata: new Map(),
 		});
 		return {
-			url: `${Config.email.appBaseUrl}/reset#token=${token}`,
+			url: `${Config.email.appBaseUrl}/reset/#token=${token}`,
 			expires_at: expiresAt.toISOString(),
 		};
 	}

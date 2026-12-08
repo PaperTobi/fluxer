@@ -123,8 +123,8 @@ The current account as its owner sees it, returned by [Get current user](/http-a
 | has_unread_gift_inventory<sup>1</sup> | boolean | Whether the gift inventory has unread items |
 | unread_gift_inventory_count<sup>1</sup> | integer | The number of unread gift inventory items |
 | pending_bulk_message_deletion<sup>1</sup> | ?[pending bulk message deletion](#pending-bulk-message-deletion-object) object | The scheduled deletion of all the account's messages, or null |
-| mature_content_unlocked?<sup>1</sup> <sup>5</sup> | boolean | Whether the account can see mature content in places where a date of birth typed in is not enough |
-| has_age_range?<sup>1</sup> <sup>5</sup> | boolean | Whether the account unlocked mature content in the iOS or Android app. What the Apple or Google account shared is not included |
+| mature_content_unlocked?<sup>1</sup> <sup>5</sup> | boolean | Whether media in 18+ channels shows without blur in places where it is blurred by default |
+| has_age_range?<sup>1</sup> <sup>5</sup> | boolean | Whether the iOS or Android app confirmed the account's age. What the Apple or Google account shared is not included |
 | terms_agreed_at<sup>1</sup> | ?ISO8601 timestamp | When the account last accepted the terms, or null |
 | privacy_agreed_at<sup>1</sup> | ?ISO8601 timestamp | When the account was last shown the current privacy policy, or null |
 | claimed?<sup>1</sup> | boolean | Whether the account can sign in on another device with an email, a password or a passkey |
@@ -132,6 +132,7 @@ The current account as its owner sees it, returned by [Get current user](/http-a
 | verification_need?<sup>1</sup> | ?string | `add_email`, `confirm_email` or `password` until the account is verified, then null |
 | has_password?<sup>1</sup> | boolean | Whether the account has a password |
 | date_of_birth_required?<sup>1</sup> <sup>3</sup> | boolean | Whether the account has to [set its date of birth](/http-api/users/current-user/#set-date-of-birth) first |
+| date_of_birth_skippable?<sup>1</sup> | boolean | Whether the account is asked for its date of birth and can [skip it](/http-api/users/current-user/#skip-date-of-birth) |
 | profile_restricted?<sup>1</sup> | boolean | Whether other accounts see only the username and discriminator |
 
 <sup>1</sup> With an OAuth2 bearer token on [Get current user](/http-api/users/current-user/#get-current-user), arrays are empty, optional fields are left out, booleans are false, nullable fields are null and `unread_gift_inventory_count` is `0`
@@ -142,7 +143,7 @@ The current account as its owner sees it, returned by [Get current user](/http-a
 
 <sup>4</sup> After premium ends, a `random` tag-style instance gives the account a new discriminator at its next Gateway session
 
-<sup>5</sup> The iOS and Android apps can unlock mature content when the Apple or Google account confirms that the person is an adult. `has_age_range` is true after such an unlock, and `mature_content_unlocked` is true after it, when staff set it, or when the account had mature content unlocked before. A self-hosted instance never unlocks mature content this way
+<sup>5</sup> The iOS and Android apps can confirm the account's age when the Apple or Google account confirms that the person is an adult. `has_age_range` is true after that, and `mature_content_unlocked` is true after it, when staff set it, or when the account had it before. A self-hosted instance never confirms an age this way
 
 ## Pending bulk message deletion object
 
@@ -175,7 +176,7 @@ These are the values in `authenticator_types`. `WEBAUTHN` appears only after [Se
 
 ## Account limitation
 
-An account is limited while `account_limited` is true. It can still read, join voice, change its own settings and manage its sessions, but these routes return 403 `ACCOUNT_LIMITED`.
+An account is limited while `account_limited` is true. It can still read, join voice, change its own settings and manage its sessions, but these routes return 403 `ACCOUNT_LIMITED`:
 
 - [Create message](/http-api/messages/#create-message) and [Modify message](/http-api/messages/#modify-message), except in personal notes
 - [Start thread from message](/http-api/threads/#start-thread-from-message) and [Start thread](/http-api/threads/#start-thread)

@@ -4,15 +4,15 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-12 11:17+0200\n"
-"PO-Revision-Date: \n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"PO-Revision-Date: 2026-12-07 16:05+0000\n"
+"Last-Translator: vlOd <66838724+vlOd2@users.noreply.github.com>\n"
+"Language-Team: Romanian <https://weblate.fluxer.tools/projects/fluxer/app/ro/>\n"
 "Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: \n"
-"X-Generator: @lingui/cli\n"
+"Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. Problem shown in the quick CSS editor on var() of a CSS variable that does not exist. {name} is the variable name without its leading dashes.
 #: src/features/theme_settings/editor/CssLint.ts
@@ -28,6 +28,11 @@ msgstr "… activezi modul dens. Super!"
 #: src/features/app/components/setup/SetupBrandingStep.tsx
 msgid "\"{label}\" was saved but could not be loaded back."
 msgstr "„{label}” a fost salvat, dar nu a putut fi încărcat înapoi."
+
+#. Warning in the Explore tab in community settings. '18+ community' is the label of the switch in the Moderation tab.
+#: src/features/guild/components/modals/guild_tabs/GuildDiscoveryTab.tsx
+msgid "\"18+ community\" is turned on in the Moderation tab. 18+ communities aren't shown in Explore."
+msgstr "„Comunitate 18+” este activată în fila Moderare. Comunitățile 18+ nu apar în Explorează."
 
 #. Button or menu action label in the channel and chat user message. Keep it concise.
 #. Suffix after the message text in the forward modal preview when the forwarded message was edited.
@@ -1191,16 +1196,25 @@ msgstr "{count, plural, =0 {∞ Fără limită} one {# participant} few {# parti
 msgid "{count, plural, =0 {Matches nothing in the app right now} one {Matches # element in the app right now} other {Matches # elements in the app right now}}"
 msgstr "{count, plural, =0 {Nu se potrivește cu nimic în aplicație acum} one {Se potrivește cu # element în aplicație acum} few {Se potrivesc cu # elemente în aplicație acum} other {Se potrivesc cu # de elemente în aplicație acum}}"
 
+#. Number of people listening in a stage channel. Shown under the stage topic, on the stage card at the top of the channel list and in the channel list. In very large stages that you have not opened, the server rounds it, so it can be a round figure like 1,200.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{count, plural, =0 {Nobody is listening yet} one {# listening} other {# listening}}"
+msgstr "{count, plural, =0 {Încă nu ascultă nimeni} one {# ascultător} few {# ascultători} other {# de ascultători}}"
+
 #. Row in the list of Operator Passes for passes the account bought in one purchase. {count} is how many passes of that purchase are in the row, {date} the purchase date without a time, such as Nov 20, 2026.
 #: src/features/premium/components/operator_pass/OperatorPassHoldingsSection.tsx
 msgid "{count, plural, =1 {Bought {date}} other {# passes, bought {date}}}"
 msgstr "{count, plural, =1 {Cumpărat {date}} one {# pass, cumpărat {date}} few {# pass-uri, cumpărate {date}} other {# de pass-uri, cumpărate {date}}}"
 
+#: src/features/channel/components/embeds/attachments/CsvAttachmentTablePanel.tsx
+msgid "{count, plural, one {... (# column left)} other {... (# columns left)}}"
+msgstr "{count, plural, one {… (# coloană rămasă)} few {… (# coloane rămase)} other {… (# de coloane rămase)}}"
+
 #: src/features/channel/components/embeds/attachments/TextualAttachmentPreview.tsx
 msgid "{count, plural, one {... (# line left)} other {... (# lines left)}}"
 msgstr "{count, plural, one {… (# linie rămasă)} few {… (# linii rămase)} other {… (# de linii rămase)}}"
 
-#: src/features/channel/components/embeds/attachments/TextualAttachmentPreview.tsx
+#: src/features/channel/components/embeds/attachments/CsvAttachmentTablePanel.tsx
 msgid "{count, plural, one {... (# row left)} other {... (# rows left)}}"
 msgstr "{count, plural, one {… (# rând rămas)} few {… (# rânduri rămase)} other {… (# de rânduri rămase)}}"
 
@@ -1327,11 +1341,6 @@ msgstr "{count, plural, one {# cadou} few {# cadouri} other {# de cadouri}}"
 msgid "{count, plural, one {# image} other {# images}}"
 msgstr "{count, plural, one {# imagine} few {# imagini} other {# de imagini}}"
 
-#. Number of people in the audience of a stage channel. Shown under the stage topic and in the channel list. In very large stages that you have not opened, the server rounds it, so it can be a round figure like 1,200.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "{count, plural, one {# in audience} other {# in audience}}"
-msgstr ""
-
 #. Screen reader fragment for link previews (embeds) without a title on a message. count is the number.
 #: src/features/messaging/utils/MessageAccessibleName.ts
 msgid "{count, plural, one {# link preview} other {# link previews}}"
@@ -1390,6 +1399,11 @@ msgctxt "forum-card-footer"
 msgid "{count, plural, one {# new} other {# new}}"
 msgstr "{count, plural, one {# nou} few {# noi} other {# noi}}"
 
+#. Number of people on stage in a live stage channel, muted or not. Shown under the stage topic and in the community tooltip.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{count, plural, one {# on stage} other {# on stage}}"
+msgstr "{count, plural, one {# pe scenă} few {# pe scenă} other {# pe scenă}}"
+
 #. Heading of the list of Operator Passes in the Operator Pass settings, and the count of passes an account has. Operator Pass is a product name, keep it as is.
 #: src/features/premium/components/operator_pass/OperatorPassHoldingsSection.tsx
 msgid "{count, plural, one {# Operator Pass} other {# Operator Passes}}"
@@ -1405,8 +1419,13 @@ msgstr "{count, plural, one {# participant în apel} few {# participanți în ap
 
 #. Shown under the channel name before joining a live stage when two or more people are on stage.
 #: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "{count, plural, one {# person is speaking.} other {# people are speaking.}}"
-msgstr ""
+msgid "{count, plural, one {# person is on stage.} other {# people are on stage.}}"
+msgstr "{count, plural, one {# persoană este pe scenă.} few {# persoane sunt pe scenă.} other {# de persoane sunt pe scenă.}}"
+
+#. Short label in the composer typing row when the names of the people typing do not fit. count is how many people are typing. Keep it as short as possible.
+#: src/features/typing/rolling/RollingTypingText.tsx
+msgid "{count, plural, one {# person is typing...} other {# people are typing...}}"
+msgstr "{count, plural, one {# persoană scrie…} few {# persoane scriu…} other {# de persoane scriu…}}"
 
 #. Label on the collapsed block in the message list that hides suspected spam. count is how many messages are hidden; clicking the label reveals them.
 #: src/features/channel/components/BlockedMessageGroups.tsx
@@ -1435,11 +1454,6 @@ msgstr "{count, plural, one {# secundă} few {# secunde} other {# de secunde}}"
 #: src/features/theme_settings/components/QuickCssEditorSettings.tsx
 msgid "{count, plural, one {# space} other {# spaces}}"
 msgstr "{count, plural, one {# spațiu} few {# spații} other {# de spații}}"
-
-#. Number of people on stage in a live stage channel. Shown under the stage topic.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "{count, plural, one {# speaking} other {# speaking}}"
-msgstr ""
 
 #. Screen reader fragment listing the stickers on a message. count is the number of stickers, stickerNames is a comma separated list of their names.
 #: src/features/messaging/utils/MessageAccessibleName.ts
@@ -1548,7 +1562,8 @@ msgstr "{count, plural, one {În apel} few {# în apel} other {# în apel}}"
 msgid "{count, plural, one {Join video call (# participant)} other {Join video call (# participants)}}"
 msgstr "{count, plural, one {Alătură-te apelului video (# participant)} few {Alătură-te apelului video (# participanți)} other {Alătură-te apelului video (# de participanți)}}"
 
-#: src/features/voice/components/VoiceParticipantTile.tsx
+#. Tooltip on the "Add stream" button. count is how many streams the user is already watching.
+#: src/features/voice/utils/VoiceSharedMessageDescriptors.ts
 msgid "{count, plural, one {Keep watching # stream and add this one} other {Keep watching # streams and add this one}}"
 msgstr "{count, plural, one {Continuă să urmărești # stream și adaugă-l pe acesta} few {Continuă să urmărești # streamuri și adaugă-l pe acesta} other {Continuă să urmărești # de streamuri și adaugă-l pe acesta}}"
 
@@ -1587,7 +1602,7 @@ msgstr "{count, plural, one {Invitația a fost limitată la # utilizare} few {In
 #. Activity log detail under a deleted invite link. {count} is an ICU plural with how many times the invite had been used before it was deleted.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogInviteWebhookMessages.ts
 msgid "{count, plural, one {The invite was used # time} other {The invite was used # times}}"
-msgstr "{count, plural, one {Invitația a fost folosită # dată} few {Invitația a fost folosită de # ori} other {Invitația a fost folosită de # de ori}}"
+msgstr "{count, plural, one {Invitația a fost folosită # dată} few {Invitația a fost folosită de # ori} other {Invitația a fost folosită de # ori}}"
 
 #. Body text of the emoji upload progress modal. {count} is the number of emojis being uploaded.
 #: src/features/emoji/components/modals/EmojiUploadModal.tsx
@@ -1621,7 +1636,7 @@ msgstr "{count, plural, one {Folosești deja singura conexiune permisă pentru a
 
 #: src/features/app/components/alerts/MaxFavoriteMemesModal.tsx
 msgid "{count, plural, one {You're at the cap of # saved media item. Remove one to add another.} other {You're at the cap of # saved media items. Remove one to add another.}}"
-msgstr "{count, plural, one {Ai atins limita de # element media salvat. Elimină unul pentru a adăuga altul.} few {Ai atins limita de # elemente media salvate. Elimină unul pentru a adăuga altul.} other {Ai atins limita de # de elemente media salvate. Elimină unul pentru a adăuga altul.}}"
+msgstr "{count, plural, one {Ai atins limita de # element media salvat. Elimină unul pentru a adăuga altul.} few {Ai atins limita de # elemente media salvate. Elimină unul pentru a adăuga altul.} other {Ai atins limita de # elemente media salvate. Elimină unul pentru a adăuga altul.}}"
 
 #: src/features/guild/components/alerts/MaxGuildsModal.tsx
 msgid "{count, plural, one {You're in # community, the most you can join. Leave a community before joining another one.} other {You're in # communities, the most you can join. Leave a community before joining another one.}}"
@@ -1794,15 +1809,15 @@ msgstr "Fișier {extension}"
 msgid "{fifteenMinutes} minutes"
 msgstr "{fifteenMinutes} minute"
 
-#. Shown before joining a live stage when two people are on stage. The placeholders are their display names.
+#. Says who is speaking on a live stage when exactly two people are speaking, on the live stage card and under the stage in the channel list. Both placeholders are display names.
 #: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "{first} and {second} are speaking"
-msgstr ""
+msgid "{first} and {second}"
+msgstr "{first} și {second}"
 
-#. Shown before joining a live stage when three or more people are on stage. The placeholders are the first two display names and how many more speakers there are.
+#. Line at the bottom of the stage waiting screen when two people are in the stage.
 #: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "{first}, {second} and {count, plural, one {# other} other {# others}} are speaking"
-msgstr ""
+msgid "{first} and {second} are waiting"
+msgstr "{first} și {second} așteaptă"
 
 #. Short label in the sidebar navigation guild folder item. Preserve {folderName}; it is inserted by code.
 #: src/features/app/components/layout/sidebar_nav/GuildFolderItem.tsx
@@ -2063,10 +2078,15 @@ msgstr "{months, plural, one {# lună} few {# luni} other {# de luni}}"
 msgid "{name} ({host})"
 msgstr "{name} ({host})"
 
-#. Says who is speaking on the live stage card above the channel list. The placeholder is the first speaker, the count is how many more people are speaking.
+#. Says who is speaking on a live stage, on the live stage card and under the stage in the channel list. The placeholder is the first speaker, the count is how many more people are speaking.
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "{name} and {count, plural, one {# other} other {# others}}"
 msgstr ""
+
+#. Line at the bottom of the stage waiting screen when three or more people are in the stage. {name} is one display name, {count} is how many others are there.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{name} and {count, plural, one {# other} other {# others}} are waiting"
+msgstr "{name} și {count, plural, one {încă # persoană} few {încă # persoane} other {încă # de persoane}} așteaptă"
 
 #. Default name for a role created by duplicating another role in the community roles settings tab. {name} is the source role name; translate the whole label so "copy" can move or inflect as the language needs.
 #: src/features/guild/components/modals/guild_tabs/GuildRolesTab.tsx
@@ -2075,38 +2095,38 @@ msgstr "Copie după {name}"
 
 #. Shown under the channel name before joining a live stage when one person is on stage.
 #: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "{name} is currently speaking."
-msgstr ""
+msgid "{name} is on stage."
+msgstr "{name} este pe scenă."
 
 #. Title of the last setup wizard screen. name is the instance name.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
 msgid "{name} is ready"
 msgstr "{name} este gata"
 
-#. Shown before joining a live stage when one person is on stage. The placeholder is their display name.
+#. Line at the bottom of the stage waiting screen when one person is in the stage. {name} is their display name.
 #: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "{name} is speaking"
-msgstr ""
+msgid "{name} is waiting"
+msgstr "{name} așteaptă"
 
-#. Accessible label of a person in the stage audience who asked to speak. The placeholder is the display name.
+#. Accessible label of a listener in a stage whom a moderator asked to come on stage and who has not answered. The placeholder is the display name.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{name}, asked to go on stage"
+msgstr "{name}, invitație pe scenă în așteptare"
+
+#. Accessible label of a listener in a stage who raised a hand. The placeholder is the display name.
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "{name}, hand raised"
 msgstr ""
 
-#. Accessible label of a person in the stage audience who was invited to speak and has not answered. The placeholder is the display name.
+#. Accessible label of the tile of someone on stage. The placeholder is the display name.
 #: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "{name}, invited to speak"
-msgstr ""
+msgid "{name}, on stage"
+msgstr "{name}, pe scenă"
 
-#. Accessible label of a speaker tile in a stage. The placeholder is the display name.
+#. Accessible label of the tile of someone on stage whose mic is off. The placeholder is the display name.
 #: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "{name}, speaker"
-msgstr ""
-
-#. Accessible label of a muted speaker tile in a stage. The placeholder is the display name.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "{name}, speaker, muted"
-msgstr ""
+msgid "{name}, on stage, muted"
+msgstr "{name}, pe scenă, microfon dezactivat"
 
 #. Time window preset label for a single-hour interval. The number is interpolated.
 #: src/features/app/config/TimeWindowPresets.ts
@@ -2316,6 +2336,11 @@ msgstr "{productName} a detectat un potențial raid în această comunitate. Inv
 msgid "{productName} detected a potential raid, so new users can't join right now."
 msgstr "{productName} a detectat un potențial raid, așa că utilizatorii noi nu se pot alătura momentan."
 
+#. First sentence of the network blocked screen when the network is on a list of networks the instance does not accept. productName is the app name. Must read the same as the error message for this block.
+#: src/features/auth/flow/AccountRestrictionScreen.tsx
+msgid "{productName} doesn't allow sign-ups or sign-ins from this network."
+msgstr "{productName} nu permite înregistrarea sau conectarea din această rețea."
+
 #: src/features/app/components/BootstrapErrorScreen.tsx
 msgid "{productName} failed to start properly. This could be due to corrupted data or a temporary issue."
 msgstr "{productName} nu a putut porni corect. Acest lucru s-ar putea datora datelor corupte sau unei probleme temporare."
@@ -2393,7 +2418,7 @@ msgstr "{productName} are nevoie de acces la înregistrarea ecranului. Permite �
 #. Text under the date of birth heading. productName is the app name. It says the app never asks for ID or a face scan, what the date is used for, and that it cannot be changed once entered.
 #: src/features/auth/components/date_of_birth/DateOfBirthGate.tsx
 msgid "{productName} only asks for your date of birth, never for ID or a face scan. It's used to apply the minimum age for your country and to decide which mature content you can see, and it isn't shown to anyone. You can't change it later, so please make sure it's right."
-msgstr ""
+msgstr "{productName} solicită doar data nașterii, niciodată un act de identitate sau o scanare a feței. Aceasta este utilizată pentru a aplica cerința privind vârsta minimă din țara ta și pentru a stabili ce conținut pentru adulți poți vizualiza, și nu este dezvăluită nimănui. Nu o vei putea modifica ulterior, așa că te rugăm să te asiguri că este corectă."
 
 #. Title of the printed or downloaded recovery kit. productName is the app name.
 #: src/features/auth/components/modals/RecoveryKitModal.tsx
@@ -2714,11 +2739,11 @@ msgstr "{username} a început să urmărească {name} în acest canal. Mesajele 
 msgid "{username} has left the group."
 msgstr "{username} a părăsit grupul."
 
-#. Plain text of the system message posted when someone becomes a speaker in a stage.
+#. Plain text of the system message posted when someone goes on stage in a stage channel.
 #: src/features/messaging/utils/SystemMessageUtils.tsx
 #: src/features/voice/components/stage/StageSystemMessage.tsx
-msgid "{username} is now a speaker."
-msgstr ""
+msgid "{username} is now on stage."
+msgstr "{username} este acum pe scenă."
 
 #. Option under "Theme to edit" for the current account's own theme. {username} is the account's username and {instanceName} is the instance it is on, like fluxer.app.
 #: src/features/theme_settings/components/ThisAccountSection.tsx
@@ -2740,6 +2765,12 @@ msgstr "{username} pe {instanceName} folosește tema aplicației desktop acum. M
 msgid "{username} pinned a message to this channel."
 msgstr "{username} a fixat un mesaj pe acest canal."
 
+#. Plain text of the system message posted when someone raises a hand in a stage.
+#: src/features/messaging/utils/SystemMessageUtils.tsx
+#: src/features/voice/components/stage/StageSystemMessage.tsx
+msgid "{username} raised a hand."
+msgstr "{username} a ridicat mâna."
+
 #. System message in a group DM when one member removes another. username is the actor, userName is the removed user.
 #: src/features/messaging/utils/SystemMessageUtils.tsx
 msgid "{username} removed {userName} from the group."
@@ -2749,12 +2780,6 @@ msgstr "{username} a eliminat utilizatorul {userName} din grup."
 #: src/features/messaging/utils/SystemMessageUtils.tsx
 msgid "{username} removed someone from the group."
 msgstr "{username} a eliminat pe cineva din grup."
-
-#. Plain text of the system message posted when someone first asks to speak in a stage.
-#: src/features/messaging/utils/SystemMessageUtils.tsx
-#: src/features/voice/components/stage/StageSystemMessage.tsx
-msgid "{username} requested to speak."
-msgstr ""
 
 #. System message shown inline when a user starts a voice or video call in a DM or group DM.
 #: src/features/messaging/utils/SystemMessageUtils.tsx
@@ -2766,17 +2791,29 @@ msgstr "{username} a inițiat un apel."
 msgid "{username} started a thread: {threadName}"
 msgstr "{username} a creat un fir de discuție: {threadName}"
 
+#. Plain text of the system message posted when a stage starts and the person who started it chose to mention everyone in the community. {topic} is the stage topic.
+#: src/features/messaging/utils/SystemMessageUtils.tsx
+#: src/features/voice/components/stage/StageSystemMessage.tsx
+msgid "{username} started the stage {topic} and mentioned everyone."
+msgstr "{username} a pornit scena {topic} și a menționat pe toată lumea."
+
 #. Plain text of the system message posted when a stage starts. {topic} is the stage topic.
 #: src/features/messaging/utils/SystemMessageUtils.tsx
 #: src/features/voice/components/stage/StageSystemMessage.tsx
 msgid "{username} started the stage {topic}."
-msgstr ""
+msgstr "{username} a pornit scena {topic}."
+
+#. Plain text of the system message posted when a stage without a topic starts and the person who started it chose to mention everyone in the community.
+#: src/features/messaging/utils/SystemMessageUtils.tsx
+#: src/features/voice/components/stage/StageSystemMessage.tsx
+msgid "{username} started the stage and mentioned everyone."
+msgstr "{username} a pornit scena și a menționat pe toată lumea."
 
 #. Plain text of the system message posted when a stage starts without a topic.
 #: src/features/messaging/utils/SystemMessageUtils.tsx
 #: src/features/voice/components/stage/StageSystemMessage.tsx
 msgid "{username} started the stage."
-msgstr ""
+msgstr "{username} a pornit scena."
 
 #. Download speed in kilobytes per second in the desktop update window. {value} is an already formatted number. Use the local abbreviation.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
@@ -3027,6 +3064,26 @@ msgstr "1440p"
 msgid "15 minutes"
 msgstr "15 minute"
 
+#. 18+ choice in channel or category settings. The channel is only for adults.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/AgeRestrictionSection.tsx
+msgid "18+"
+msgstr "18+"
+
+#. Switch label in the community moderation settings tab that marks the whole community as 18+.
+#: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
+msgid "18+ community"
+msgstr "Comunitate 18+"
+
+#. Description of the "Same as the category" 18+ choice when the category is currently 18+.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/AgeRestrictionSection.tsx
+msgid "18+ right now. Changes when the category changes."
+msgstr "18+ acum. Se schimbă când se schimbă categoria."
+
+#. Description of the "Same as the community" 18+ choice when the community is currently 18+.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/AgeRestrictionSection.tsx
+msgid "18+ right now. Changes when the community setting changes."
+msgstr "18+ acum. Se schimbă când se schimbă setarea comunității."
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/AppearanceSections.ts
 msgid "2 clicks"
@@ -3264,8 +3321,28 @@ msgstr "un minut"
 
 #. Toast shown when a stage moderator moves you off the stage.
 #: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "A moderator moved you to the audience."
-msgstr ""
+msgid "A moderator moved you back to listening."
+msgstr "Un moderator te-a mutat înapoi la ascultători."
+
+#. Title of the invite dialog and message of the strip at the top of the stage when a stage moderator asks you to come on stage. Shown at the same time as the invite dialog. Both have the Go on stage and Keep listening buttons.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "A moderator wants you on stage"
+msgstr "Un moderator te invită pe scenă"
+
+#. Desktop notification when a stage moderator asks you to come on stage. {channel} is the stage channel name and {topic} the stage topic.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "A moderator wants you on stage in {channel} to talk about {topic}."
+msgstr "Un moderator te invită pe scenă în {channel} ca să vorbești despre {topic}."
+
+#. Desktop notification when a stage moderator asks you to come on stage in a stage that has not started yet. {channel} is the stage channel name.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "A moderator wants you on stage in {channel}."
+msgstr "Un moderator te invită pe scenă în {channel}."
+
+#. Shown to listeners in a stage that has not started: under the title of the waiting screen and on the stage card at the top of the channel list.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "A moderator will start it soon."
+msgstr "Un moderator o va începe în curând."
 
 #. Desktop updater modal body when the exact target version is unknown. productName is the app name.
 #: src/features/updater/commands/UpdaterModalCommands.tsx
@@ -3276,6 +3353,13 @@ msgstr "Este disponibilă o nouă versiune pentru desktop. Descarcă programul d
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "A new version of {appName} is required"
 msgstr "Este necesară o versiune nouă de {appName}"
+
+#. Description under the content warning heading in channel, category and community settings. A content warning is not an 18+ restriction.
+#. Description under the content warning heading in channel, category and community settings. A content warning is not an 18+ restriction.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/ContentWarningSection.tsx
+#: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
+msgid "A notice members see once before they open a channel. Anyone can continue, including members under 18."
+msgstr "O notificare pe care membrii o văd o singură dată înainte să deschidă un canal. Oricine poate continua, inclusiv membrii sub 18 ani."
 
 #. Hint under the username field at sign-up on instances where usernames get a number tag. example is the username the person typed followed by a sample tag, such as anna#1234.
 #: src/features/auth/flow/identifier_first/AuthIdentifierProfileStep.tsx
@@ -3405,12 +3489,6 @@ msgstr "Acceptă"
 msgctxt "incoming-call-action"
 msgid "Accept"
 msgstr "Răspunde"
-
-#. Button on the bar at the top of the app for a stage listener who was invited to speak by a moderator. Puts them on stage with their microphone still off. Next to it is a button that declines the invite.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgctxt "stage-speaker-invite"
-msgid "Accept"
-msgstr ""
 
 #. Relationship action label for accepting an incoming friend request.
 #: src/features/relationship/utils/RelationshipMessageDescriptors.ts
@@ -3797,11 +3875,6 @@ msgstr "Adaugă o etichetă"
 #: src/features/guild/components/modals/guild_tabs/GuildDiscoveryTab.tsx
 msgid "Add a tag and press Enter"
 msgstr "Adaugă o etichetă și apasă Enter"
-
-#. Error under the stage topic field when the topic is empty or only spaces.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Add a topic for the stage."
-msgstr ""
 
 #. Placeholder inside the empty channel topic input in channel settings.
 #: src/features/channel/components/modals/channel_tabs/channel_overview_tab/ChannelOverviewTopicEditor.tsx
@@ -4290,7 +4363,7 @@ msgstr "Adaugă sticker"
 msgid "Add sticker form"
 msgstr "Formular de adăugare sticker"
 
-#. Action button on the screen-share hover card. Starts a new local screen share.
+#. Label / aria label of the "Add stream" button on the screen-share tile and hover card. Adds stream to the streams the user is already watching.
 #: src/features/voice/utils/VoiceSharedMessageDescriptors.ts
 msgid "Add stream"
 msgstr "Adaugă stream"
@@ -4491,6 +4564,16 @@ msgstr "Administrator"
 msgid "Admins paused invites. You can't join right now."
 msgstr "Administratorii au întrerupt invitațiile, așa că nu te poți alătura acum."
 
+#. Description of the "Not 18+" choice in channel settings when the whole community is 18+. Members under 18 are kept out of every channel of an 18+ community.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/AgeRestrictionSection.tsx
+msgid "Adults open it without the 18+ notice. Members under 18 can't open any channel in an 18+ community."
+msgstr "Adulții îl deschid fără notificarea 18+. Membrii sub 18 ani nu pot deschide niciun canal dintr-o comunitate 18+."
+
+#. Description of the "Not 18+" choice in category settings when the whole community is 18+. Members under 18 are kept out of every channel of an 18+ community.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/AgeRestrictionSection.tsx
+msgid "Adults open its channels without the 18+ notice. Members under 18 can't open any channel in an 18+ community."
+msgstr "Adulții îi deschid canalele fără notificarea 18+. Membrii sub 18 ani nu pot deschide niciun canal dintr-o comunitate 18+."
+
 #. Collapsed-by-default group at the end of the community overview tab holding less common settings.
 #. Disclosure button label in the voice connection status popout. Reveals technical bandwidth and network stats.
 #. User settings tab for power-user and experimental application preferences.
@@ -4538,17 +4621,11 @@ msgstr "După ce te conectezi, încearcă din nou acțiunea."
 msgid "After your account is deleted, you will not be able to delete the messages you sent"
 msgstr "După ștergerea contului, nu vei mai putea șterge mesajele pe care le-ai trimis"
 
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Alabama"
-msgstr "Alabama"
-
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Alaska"
-msgstr "Alaska"
+#. Heading of the 18+ section in channel and category settings, and in the community moderation settings tab. Separate from content warnings.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/AgeRestrictionSection.tsx
+#: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
+msgid "Age restriction"
+msgstr "Restricție de vârstă"
 
 #. Short label in the language and locale names. Keep it concise.
 #: src/features/user/utils/LocaleUtils.ts
@@ -4850,16 +4927,6 @@ msgstr "Permite accesul la microfon"
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/sections/GuildVisitsSection.tsx
 msgid "Allow people to preview this community before joining"
 msgstr "Permite previzualizarea acestei comunități înainte de alăturare"
-
-#. Settings search entry description. One-line summary of what the settings search entry controls.
-#: src/features/user/components/settings_utils/search_index/AccessibilityIndex.ts
-msgid "Allow pressing Escape to exit keyboard navigation mode"
-msgstr "Permite apăsarea tastei Escape pentru a ieși din modul de navigare cu tastatura"
-
-#. Switch at the top of the requests to speak panel for stage moderators. When on, everyone in the community can raise their hand in this stage. @everyone is the name of the role that every member has.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Allow requests from @everyone"
-msgstr ""
 
 #. Toggle label that allows role mentions in notifications.
 #: src/features/ui/action_menu/items/BulkSettingsMenuItems.tsx
@@ -5782,18 +5849,6 @@ msgstr "Sigur vrei să suprimi toate încorporările de linkuri din acest mesaj?
 msgid "ARIA"
 msgstr "ARIA"
 
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Arizona"
-msgstr "Arizona"
-
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Arkansas"
-msgstr "Arkansas"
-
 #. Screen-reader instructions describing keyboard navigation in the desktop quick switcher result list.
 #. Screen-reader instructions describing keyboard navigation in the quick switcher result list.
 #: src/features/search/components/bottomsheets/QuickSwitcherBottomSheet.tsx
@@ -5827,15 +5882,25 @@ msgstr "Solicită o cheie de acces după parolă atunci când te conectezi"
 msgid "Ask for a second step after your password when you sign in."
 msgstr "Solicită un al doilea pas după parola ta la conectare."
 
-#. Permission description in the role/permission editor for the Request to Speak permission at community scope. Stage moderators are members who can manage the channel, mute members and move members.
-#: src/features/permissions/utils/PermissionLabelDescriptors.ts
-msgid "Ask to speak in stage channels. Stage moderators decide who becomes a speaker."
-msgstr ""
+#. Placeholder of the topic field in the start stage dialog. An example of a stage topic, written the way a moderator would name the talk.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Ask me anything about the next update"
+msgstr "Întrebați-mă orice despre următoarea actualizare"
 
-#. Permission description in the channel-scoped permissions editor for the Request to Speak permission.
+#. Action for stage moderators that asks a listener to come on stage. The listener has to say yes before they are on stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Ask to go on stage"
+msgstr "Invită pe scenă"
+
+#. Permission description in the role/permission editor for the Request to Speak permission at community scope. The quoted names "Moderate stage", "Manage channels", "Mute members" and "Move members" are community-scope permission names. Reuse the translations of those permission names.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
-msgid "Ask to speak in this stage. Stage moderators decide who becomes a speaker."
-msgstr ""
+msgid "Ask to speak in stage channels. Stage moderators decide who becomes a speaker. Members with \"Moderate stage\", or with \"Manage channels\", \"Mute members\" and \"Move members\" together, are stage moderators."
+msgstr "Cere cuvântul în canalele scenă. Moderatorii scenei decid cine urcă pe scenă. Moderatorii scenei sunt membrii cu permisiunea „Moderează scena” sau cu toate cele trei permisiuni „Gestionează canalele”, „Dezactivează microfonul membrilor” și „Mută membri”."
+
+#. Permission description in the channel-scoped permissions editor for the Request to Speak permission. The quoted names "Moderate stage", "Manage channel", "Mute members" and "Move members" are channel-scope permission names. Reuse the translations of those permission names.
+#: src/features/permissions/utils/PermissionLabelDescriptors.ts
+msgid "Ask to speak in this stage. Stage moderators decide who becomes a speaker. Members with \"Moderate stage\", or with \"Manage channel\", \"Mute members\" and \"Move members\" together, are stage moderators."
+msgstr "Cere cuvântul pe această scenă. Moderatorii scenei decid cine urcă pe scenă. Moderatorii scenei sunt membrii cu permisiunea „Moderează scena” sau cu toate cele trei permisiuni „Gestionează canalul”, „Dezactivează microfonul membrilor” și „Mută membri”."
 
 #. Detail next to an uploaded theme asset in the completion list of the quick CSS editor.
 #: src/features/theme_settings/editor/CssCompletions.ts
@@ -5946,11 +6011,6 @@ msgstr "Atașamente"
 #: src/features/app/components/setup/SetupAttachmentsStep.tsx
 msgid "Attachments stay until someone deletes them."
 msgstr "Atașamentele rămân până când cineva le șterge."
-
-#. Heading above the list of people listening in a stage channel.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Audience"
-msgstr ""
 
 #. Generic tab / section / category label for audio content or settings.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
@@ -6310,8 +6370,8 @@ msgid "Automatic, based on the port"
 msgstr "Automat, în funcție de port"
 
 #: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
-msgid "Automatically check images and videos for explicit content in channels not marked for mature content."
-msgstr "Verifică automat imaginile și videoclipurile pentru conținut explicit în canalele care nu sunt marcate pentru conținut matur."
+msgid "Automatically check images and videos for explicit content in channels that aren't 18+."
+msgstr "Verifică automat imaginile și videoclipurile pentru conținut explicit în canalele care nu sunt 18+."
 
 #. Short label in the animation tab. Keep it concise.
 #: src/features/user/components/modals/tabs/accessibility_tab/AnimationTab.tsx
@@ -6564,6 +6624,11 @@ msgstr "Imaginea de fundal a fost înlocuită."
 #: src/features/theme/components/modals/BackgroundImageGalleryModal.tsx
 msgid "Background image uploaded successfully."
 msgstr "Imaginea de fundal a fost încărcată cu succes."
+
+#. Checkbox in the stage options menu that turns the quiet background music of a stage channel on or off for you.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Background music"
+msgstr "Muzică de fundal"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/VoiceVideoSections.ts
@@ -7443,12 +7508,6 @@ msgstr "Ocolire suprimare mențiuni"
 msgid "Bypass slowmode"
 msgstr "Ocolire mod lent"
 
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "California"
-msgstr "California"
-
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
 msgid "Call"
@@ -7485,6 +7544,11 @@ msgstr "Permisiuni apeluri"
 #: src/features/user/components/settings_utils/section_registry/PrivacySafetySections.ts
 msgid "Call privacy"
 msgstr "Confidențialitate apeluri"
+
+#. Toast after the user Shift-clicked a DM call button. The call started but nobody was rung. The others can still join it from the DM.
+#: src/features/voice/utils/CallUtils.tsx
+msgid "Call started without ringing"
+msgstr "Apel inițiat fără sonerie"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/AccessibilitySections.ts
@@ -7723,7 +7787,7 @@ msgstr "Anulează dacă vrei să alegi un alt nume de utilizator."
 msgid "Cancel import"
 msgstr "Anulează importul"
 
-#. Action for stage moderators that takes back an open invite to speak, so the member stays in the audience.
+#. Action for stage moderators that takes back an open ask to go on stage, so the person keeps listening.
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Cancel invite"
 msgstr ""
@@ -7739,9 +7803,7 @@ msgid "Cancel reply"
 msgstr "Anulează răspunsul"
 
 #. Button or menu action label in the channel and chat mobile friend request item. Keep it concise.
-#. Tooltip of the hand button for a stage listener whose hand is raised. Takes back their request to speak.
 #: src/features/channel/components/friends/MobileFriendRequestItem.tsx
-#: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Cancel request"
 msgstr "Anulează cererea"
 
@@ -8105,6 +8167,11 @@ msgstr "Schimbă numărul de sub cursor cu 1"
 #: src/features/theme_settings/components/QuickCssShortcutsModal.tsx
 msgid "Change the number under the cursor by 10"
 msgstr "Schimbă numărul de sub cursor cu 10"
+
+#. Button for stage moderators that changes the topic of the live stage. Also the title of the dialog it opens.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Change the topic"
+msgstr "Schimbă subiectul"
 
 #: src/features/user/components/modals/tabs/my_profile_tab/MyProfileTabUsernameSection.tsx
 msgid "Change username"
@@ -8602,6 +8669,16 @@ msgstr "Canale"
 msgid "Channels I moderate"
 msgstr "Canale pe care le moderez"
 
+#. Line under the 18+ choices in category settings. {channelNames} is a comma-separated list of channel names whose 18+ setting is "Same as the category".
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/AgeRestrictionSection.tsx
+msgid "Channels that follow this category: {channelNames}"
+msgstr "Canale care urmează această categorie: {channelNames}"
+
+#. Line under the 18+ choices in category settings when many channels follow it. {channelNames} is a comma-separated list of the first few channel names, {count} is how many more follow.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/AgeRestrictionSection.tsx
+msgid "Channels that follow this category: {channelNames} and {count, plural, one {# more} other {# more}}"
+msgstr "Canale care urmează această categorie: {channelNames} și încă {count}"
+
 #. Character counter status indicating the input exceeds the limit by a number of characters.
 #: src/features/ui/character_counter/CharacterCountMessages.ts
 msgid "Character limit exceeded by {remaining}"
@@ -9063,6 +9140,11 @@ msgstr "Alege unde ar trebui să trimită {PRODUCT_NAME} imaginile pentru căuta
 #: src/features/channel/components/modals/ChannelFollowModal.tsx
 msgid "Choose where its published messages should go. You can unfollow any time in Community settings → Webhooks."
 msgstr "Alege unde să fie publicate mesajele. Poți renunța oricând la urmărire din Setări comunitate → Webhook-uri."
+
+#. Settings section description. One-line summary of what the settings section controls.
+#: src/features/user/components/settings_utils/section_registry/VoiceVideoSections.ts
+msgid "Choose whether joining a peer-to-peer call asks for confirmation first."
+msgstr "Alege dacă se cere confirmare înainte de a intra într-un apel P2P."
 
 #. Body of the inline alert in Privacy > Friends & direct messages, shown until the user reviews their direct message setting.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/ConnectionsTab.tsx
@@ -9679,7 +9761,7 @@ msgstr "Restrânge"
 msgid "Collapse {folderName}"
 msgstr "Restrânge {folderName}"
 
-#. Accessible label of the stage section heading button while the section is open. The placeholder is the section name, Speakers or Audience.
+#. Accessible label of the stage section heading button while the section is open. The placeholder is the section name, On stage or Listening.
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Collapse {section}"
 msgstr ""
@@ -9765,12 +9847,6 @@ msgstr "Schemă de culori"
 #: src/features/ui/components/form/ColorPickerField.tsx
 msgid "Color value"
 msgstr "Valoarea culorii"
-
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Colorado"
-msgstr "Colorado"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
@@ -10583,12 +10659,6 @@ msgstr "Conectat la apel"
 msgid "Connected to voice"
 msgstr "Conectat la canalul vocal"
 
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Connecticut"
-msgstr "Connecticut"
-
 #. Heading on the SSO callback page while connecting single sign-on from account settings.
 #: src/features/auth/components/pages/SsoCallbackPage.tsx
 msgid "Connecting single sign-on…"
@@ -10751,6 +10821,12 @@ msgstr "Tipul conținutului"
 msgid "Content safety gates"
 msgstr "Filtre de siguranță pentru conținut"
 
+#. Heading of the content warning section in channel and category settings, and in the community moderation settings tab. Separate from the 18+ setting.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/ContentWarningSection.tsx
+#: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
+msgid "Content warning"
+msgstr "Avertisment de conținut"
+
 #. Accessible label for a context menu container.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/ui/action_menu/ContextMenu.tsx
@@ -10838,11 +10914,6 @@ msgstr "Continuă cu SSO"
 #: src/features/auth/flow/identifier_first/AuthIdentifierEmailStep.tsx
 msgid "Continue without email"
 msgstr "Continuă fără e-mail"
-
-#. Secondary button for stage moderators on a stage that has not started. Joins the stage without making it live, for example for a sound check.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Continue without starting"
-msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/AccessibilitySections.ts
@@ -12047,8 +12118,10 @@ msgstr "Nu s-a putut actualiza ocolirea suprimării mențiunilor"
 msgid "Couldn't update passkey two-factor authentication"
 msgstr "Nu s-a putut actualiza autentificarea în doi pași cu cheie de acces"
 
+#. Error modal title shown when adding or removing a role on a community member fails.
 #. Error modal title shown when saving role changes fails.
 #: src/features/guild/components/modals/guild_tabs/GuildRolesTab.tsx
+#: src/features/member/commands/GuildMemberCommands.ts
 msgid "Couldn't update roles"
 msgstr "Nu s-au putut actualiza rolurile"
 
@@ -12798,13 +12871,6 @@ msgstr "Valoare personalizată"
 msgid "Custom voice processing"
 msgstr "Procesare voce personalizată"
 
-#. Channel overview settings tab label, control, or validation message (name, topic, slowmode, voice region, mature content gate).
-#. Textarea label in the community moderation settings tab for the custom content warning shown to members.
-#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/MatureContentSection.tsx
-#: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
-msgid "Custom warning text"
-msgstr "Text de avertizare personalizat"
-
 #. Last "Custom…" option in dropdown menus that opens a custom-value picker.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Custom…"
@@ -13158,10 +13224,8 @@ msgstr "Decide dacă răspunsurile te @menționează în mod implicit"
 msgid "Decision ID: {decisionId}"
 msgstr "ID decizie: {decisionId}"
 
-#. Button for a stage listener who was invited to speak. Keeps them in the audience.
 #. Button that declines an incoming Operator Pass offer.
 #: src/features/premium/components/operator_pass/OperatorPassOfferModal.tsx
-#: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Decline"
 msgstr "Refuză"
 
@@ -13308,12 +13372,6 @@ msgstr "Implicit, pe mobil animația pornește la interacțiune, pentru a econom
 msgid "Defaults to off on mobile to preserve battery life and reduce data usage."
 msgstr "Dezactivat implicit pe mobil, pentru a economisi bateria și a reduce consumul de date."
 
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Delaware"
-msgstr "Delaware"
-
 #. Button or menu action label in the channel and chat embed audio. Keep it concise. Keep the tone plain and specific.
 #. Button or menu action label in the channel and chat media container. Keep it concise. Keep the tone plain and specific.
 #. Button or menu action label in the messaging commands. Keep it concise. Keep the tone plain and specific.
@@ -13384,7 +13442,7 @@ msgstr "Șterge contul"
 #. Button or menu action label in the buttons tab. Keep it concise. Keep the tone plain and specific.
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabButtonsTab.tsx
 msgid "Delete action."
-msgstr "Șterge acțiunea"
+msgstr "Șterge acțiunea."
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/PrivacySafetySections.ts
@@ -14425,7 +14483,7 @@ msgstr "Închide oricum"
 msgid "Dismiss mention"
 msgstr "Ignoră mențiunea"
 
-#. Button that hides the "requested to speak" message in the stage chat for a stage moderator.
+#. Button that hides the "raised a hand" message in the stage chat for a stage moderator.
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Dismiss message"
 msgstr ""
@@ -14485,12 +14543,6 @@ msgstr "Nume afișat (opțional)"
 #: src/features/user/components/settings_utils/section_registry/AppearanceSections.ts
 msgid "Display scaling"
 msgstr "Scalare afișaj"
-
-#. US federal district name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "District of Columbia"
-msgstr "Districtul Columbia"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
@@ -15003,29 +15055,6 @@ msgstr "Plasează elementul"
 msgid "Drop to upload background"
 msgstr "Plasează fișierul aici pentru a încărca fundalul"
 
-#. Shown in place of a mature content channel when local law blocks it. regionName is the country or region the person is in.
-#: src/features/channel/components/MatureContentChannelGate.tsx
-msgid "Due to mature content laws in {regionName}, mature content is not available from here."
-msgstr "Din cauza legilor privind conținutul matur din {regionName}, conținutul matur nu este disponibil de aici."
-
-#. Shown in place of a mature content channel when local law blocks it. regionName is the country or region the person is in.
-#: src/features/channel/components/MatureContentChannelGate.tsx
-msgid "Due to mature content laws in {regionName}, mature content is not available from here. <0>Learn more</0>"
-msgstr ""
-
-#. Body in the channel gate modal for regions where local law blocks mature content. {regionName} is a localized place name.
-#: src/features/channel/components/modals/ChannelAccessGateModal.tsx
-msgid "Due to mature content laws in {regionName}, this content is not available from here."
-msgstr "Din cauza legilor privind conținutul matur din {regionName}, acest conținut nu este disponibil de aici."
-
-#: src/features/moderation/components/modals/MatureMediaGateDetailsModal.tsx
-msgid "Due to mature content laws in {regionName}, this media is not available from your current region."
-msgstr "Din cauza legilor privind conținutul matur din {regionName}, acest fișier media nu este disponibil în regiunea ta actuală."
-
-#: src/features/moderation/components/modals/MatureMediaGateDetailsModal.tsx
-msgid "Due to mature content laws in {regionName}, this media is not available from your current region. <0>Learn more</0>"
-msgstr ""
-
 #. Menu item in Settings > Themes that makes a copy of a theme.
 #: src/features/theme_settings/components/YourThemesSection.tsx
 #: src/features/user/components/modals/tabs/component_gallery_tab/index.tsx
@@ -15374,11 +15403,6 @@ msgstr "Editează culoarea de la cursor"
 #: src/features/threads/utils/ThreadMessageDescriptors.ts
 msgid "Edit thread"
 msgstr "Editează firul"
-
-#. Button for stage moderators that changes the topic of the live stage.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Edit topic"
-msgstr ""
 
 #. Button or menu action label in the add custom search engine modal. Keep it concise.
 #: src/features/user/components/modals/tabs/chat_settings_tab/AddCustomSearchEngineModal.tsx
@@ -16013,7 +16037,7 @@ msgstr "Oprește partajarea ecranului"
 msgid "End stage"
 msgstr ""
 
-#. Menu item on the disconnect button for stage moderators. Ends the live stage for everyone in it.
+#. Menu item for stage moderators, in the menu on the disconnect button and in the stage options menu. Ends the live stage for everyone in it.
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "End stage for everyone"
 msgstr ""
@@ -16438,28 +16462,11 @@ msgstr "Eroare la redarea LaTeX: {errorAsErrorMessageI18nMsgUnknownError}"
 
 #. Keyboard key label for canceling a mass-mention warning.
 #. Keyboard shortcut keycap label for Escape. Keep the abbreviation compact.
-#. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/channel/components/MentionEveryonePopout.tsx
 #: src/features/input/utils/KeybindUtils.ts
 #: src/features/ui/keybind_hint/KeybindHint.tsx
-#: src/features/user/components/settings_utils/section_registry/AccessibilitySections.ts
 msgid "Esc"
 msgstr "Esc"
-
-#. Settings search synonym. Used to match this term when the user types it in the settings search bar.
-#: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
-msgid "Escape"
-msgstr "Escape"
-
-#. Settings search synonym. Used to match this term when the user types it in the settings search bar.
-#: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
-msgid "Escape key"
-msgstr "Tasta Esc"
-
-#. Settings search entry label. Names the settings search entry in the settings UI.
-#: src/features/user/utils/UserMessageDescriptors.ts
-msgid "Escape key exits keyboard mode"
-msgstr "Tasta Esc iese din modul tastatură"
 
 #: src/features/channel/components/EditingMessageInput.tsx
 msgid "Escape to <0><1>cancel</1></0>"
@@ -16497,6 +16504,11 @@ msgstr "Fiecare cont pe care îl adaugi în această aplicație desktop foloseș
 msgid "Every channel"
 msgstr "Fiecare canal"
 
+#. Line under the 18+ choices in category settings when no channel in it follows the category.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/AgeRestrictionSection.tsx
+msgid "Every channel in this category has its own 18+ setting."
+msgstr "Fiecare canal din această categorie are propria setare 18+."
+
 #. Body of the confirmation shown before publishing a message from an announcement channel to the communities that follow it.
 #: src/features/messaging/components/modals/MessageCrosspostConfirmModal.tsx
 msgid "Every community that follows this channel gets a copy. If you edit or delete it later, the copies change too."
@@ -16514,15 +16526,30 @@ msgstr "Fiecare pass din această comandă care este încă în contul tău se �
 msgid "Everyone"
 msgstr "Toată lumea"
 
+#. Line under the Go live option that stage moderators see on a stage that has not started.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Everyone can listen once it is live."
+msgstr "Toți vor putea asculta după ce intră în direct."
+
+#. Text under the title of the invite dialog when a stage moderator asks you to come on stage. {channel} is the stage channel name.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Everyone in {channel} will be able to hear you."
+msgstr "Toți cei din {channel} te vor putea auzi."
+
 #. Bullet point in the P2P call dialog. Plutonium is the name of the paid subscription and must not be translated. 4K and fps are video terms.
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
 msgid "Everyone in the call gets Plutonium stream quality for free, with up to 4K source resolution and 60 fps."
-msgstr "Toți cei din apel primesc gratuit calitatea streamului Plutonium, cu rezoluție sursă de până la 4K și 60 FPS."
+msgstr "Toți cei din apel primesc gratuit calitatea streamului Plutonium, cu rezoluție sursă de până la 4K și 60 cadre pe secundă."
 
 #. Body of the confirmation dialog before a moderator ends a live stage, when ending it disconnects everyone.
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Everyone in the stage is disconnected."
 msgstr ""
+
+#. Body of the confirmation dialog before a moderator ends a live stage, when the moderator cannot disconnect people.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Everyone on stage goes back to listening and nobody is disconnected."
+msgstr "Toți cei de pe scenă redevin ascultători și nimeni nu este deconectat."
 
 #. Description of the single community option in the setup wizard.
 #: src/features/app/components/setup/SetupPolicySteps.tsx
@@ -16581,20 +16608,10 @@ msgstr "exclude o parte dintr-un nume de fișier atașat"
 msgid "Exit"
 msgstr "Ieșire"
 
-#. Button next to the stage controls that leaves full screen.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Exit full screen"
-msgstr ""
-
 #. Tooltip / aria label on the fullscreen toggle in the compact voice call tile (currently in fullscreen).
 #: src/features/voice/utils/VoiceSharedMessageDescriptors.ts
 msgid "Exit fullscreen"
 msgstr "Ieși din ecran complet"
-
-#. Settings search synonym. Used to match this term when the user types it in the settings search bar.
-#: src/features/user/components/settings_utils/search_index/AccessibilityIndex.ts
-msgid "Exit keyboard mode"
-msgstr "Ieși din modul tastatură"
 
 #. Tooltip / aria label on the picture-in-picture toggle in the media player (currently in PiP).
 #: src/features/voice/components/media_player/components/MediaPipButton.tsx
@@ -16610,7 +16627,7 @@ msgstr "Ieși din previzualizare"
 msgid "Expand"
 msgstr "Extinde"
 
-#. Accessible label of the stage section heading button while the section is collapsed. The placeholder is the section name, Speakers or Audience.
+#. Accessible label of the stage section heading button while the section is collapsed. The placeholder is the section name, On stage or Listening.
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Expand {section}"
 msgstr ""
@@ -17586,12 +17603,6 @@ msgstr "Steaguri"
 msgid "Float"
 msgstr "Detașează"
 
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Florida"
-msgstr "Florida"
-
 #. Description of the shared usernames option in the setup wizard. Keep the example alex#4821 as it is.
 #: src/features/app/components/setup/SetupIdentitySteps.tsx
 msgid "Fluxer adds a random number to each username, like alex#4821, so many people can use the same name."
@@ -17892,11 +17903,6 @@ msgstr "Doar pentru ochii britanicilor…"
 #. Line on a gift that says only members of one community can claim it. communityName is the community name.
 #: src/features/gift/utils/GiftMessageDescriptors.ts
 msgid "For members of {communityName}"
-msgstr ""
-
-#. Line under the Join without starting option that stage moderators see on a stage that has not started.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "For mic checks. Start when you're ready."
 msgstr ""
 
 #. Warning on GNOME when the push-to-mute shortcut uses a key combination. Letting go of a modifier key such as Ctrl before the main key can leave the microphone muted.
@@ -18377,11 +18383,6 @@ msgstr "Nume complet"
 msgid "Full refund"
 msgstr "Rambursare integrală"
 
-#. Button next to the stage controls, or stage menu item at narrow widths, that shows the stage in full screen.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Full screen"
-msgstr ""
-
 #. Screen-reader-only identity detail appended to a user mention in the message composer. Preserve {tag}; it contains the full user tag.
 #: src/features/lexical/composer/nodes/ComposerMentionPill.tsx
 msgid "Full user tag: {tag}"
@@ -18535,17 +18536,6 @@ msgstr "Generează cod nou"
 #: src/features/auth/flow/HandoffCodeDisplay.tsx
 msgid "Generating code…"
 msgstr "Se generează codul…"
-
-#. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
-#: src/features/channel/components/channel_header_components/developer_tools/OptionPresets.ts
-msgid "Geo restricted"
-msgstr "Restricționat geografic"
-
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Georgia"
-msgstr "Georgia"
 
 #. Short label in the language and locale names. Keep it concise.
 #: src/features/user/utils/LocaleUtils.ts
@@ -18953,6 +18943,28 @@ msgstr "Revino în aplicația {PRODUCT_NAME}. Aceasta finalizează singură cone
 msgid "Go back to the {PRODUCT_NAME} app. You can close this tab."
 msgstr "Revino în aplicația {PRODUCT_NAME}. Poți închide această filă."
 
+#. Button for stage moderators that starts a live stage in a stage channel.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Go live"
+msgstr "Intră în direct"
+
+#. Shown to stage moderators in a stage that has not started: under the title of the waiting screen, above the Go live and Mic check first options, and on the stage card at the top of the channel list.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Go live when you are ready."
+msgstr "Intră în direct când vrei."
+
+#. Button for a stage moderator in the audience that puts them on stage right away. Same words as the button a listener gets when a moderator asks them on stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgctxt "stage-moderator-self"
+msgid "Go on stage"
+msgstr "Urcă pe scenă"
+
+#. Button for a stage listener whom a moderator asked to come on stage. Shown in the invite dialog, in the strip at the top of the stage, in the stage call controls and as the tooltip of the voice panel button. Puts them on stage with their microphone still off. Keep listening says no.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgctxt "stage-speaker-invite"
+msgid "Go on stage"
+msgstr "Urcă pe scenă"
+
 #. Accessible label for the community row of an expression info card, which opens a community the viewer is already a member of. {communityName} is the community name.
 #: src/features/expressions/components/ExpressionInfoCard.tsx
 msgid "Go to {communityName}"
@@ -19255,10 +19267,15 @@ msgstr "Grupare"
 msgid "H.265 (requires opt-in)"
 msgstr "H.265 (necesită activare)"
 
-#. Status in the voice panel while you are asking to speak in a stage.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Hand raised"
-msgstr ""
+#. Toast shown right after a stage listener raises their hand while a stage moderator is in the stage.
+#: src/features/voice/commands/StageCommands.ts
+msgid "Hand raised. A stage moderator can invite you to speak."
+msgstr "Mâna e ridicată. Un moderator al scenei te poate invita să vorbești."
+
+#. Toast shown right after a stage listener raises their hand while nobody who can invite them to speak is in the stage.
+#: src/features/voice/commands/StageCommands.ts
+msgid "Hand raised. No stage moderator is here right now."
+msgstr "Mâna e ridicată. Momentan nu e niciun moderator al scenei aici."
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #. Short label in the connection add connection modal.
@@ -19324,12 +19341,6 @@ msgstr "Ai un cod cadou? Valorifică-l pentru a debloca {premiumProductName}."
 #: src/features/ui/state/Modal.ts
 msgid "Having fun?"
 msgstr "Te distrezi?"
-
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Hawaii"
-msgstr "Hawaii"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/VoiceVideoSections.ts
@@ -19475,6 +19486,11 @@ msgstr "Ascuns"
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassWallSettings.tsx
 msgid "Hidden by our team for now."
 msgstr "Ascuns de echipa noastră deocamdată."
+
+#. Status of the stage card at the top of the channel list right after you hid it, read by screen readers. The card shows a Show again button and closes on your next click elsewhere.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Hidden from the list"
+msgstr "Ascuns din listă"
 
 #. Account settings: button that hides the user email address (currently revealed). Verb, sentence case.
 #. Confirm button on the hide-own-camera dialog that hides the local camera tile.
@@ -19644,7 +19660,7 @@ msgstr ""
 msgid "Hide the window when minimized and reopen from the tray"
 msgstr "Ascunde fereastra când este minimizată și redeschide-o din bara de sistem"
 
-#. Accessible label for the X button on the live stage card above the channel list. The card comes back for the next stage.
+#. Label of the X button on the stage card at the top of the channel list, and of the full width button on that card after the stage ended. Hides the card. It comes back for the next stage.
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Hide this stage"
 msgstr ""
@@ -19735,6 +19751,11 @@ msgstr "Ține apăsată tasta Shift și apasă X pentru a marca dispozitivele pe
 #: src/features/user/components/modals/tabs/AuthorizedAppsTab.tsx
 msgid "Hold Shift and press X to select apps. Press {selectAllShortcutLabel} to select all."
 msgstr "Ține apăsată tasta Shift și apasă X pentru a selecta aplicații. Apasă {selectAllShortcutLabel} pentru a le selecta pe toate."
+
+#. Second line of the confirm dialog before starting a DM call. Holding Shift while clicking the call button skips this dialog and starts the call without ringing the other people.
+#: src/features/voice/utils/CallUtils.tsx
+msgid "Hold Shift when you click to skip this and call without ringing."
+msgstr "Ține apăsat Shift când dai clic pentru a sări peste acest pas și a iniția apelul fără sonerie."
 
 #. Hint text shown next to the hold-to-record button explaining the gesture.
 #: src/features/channel/components/VoiceMessageRecorder.tsx
@@ -19994,12 +20015,6 @@ msgstr "Fișierul pictogramei este prea mare"
 msgid "Icon file is too large. Choose a file smaller than {imageMaxSizeLabel}."
 msgstr "Fișierul pictogramei este prea mare. Alege un fișier mai mic de {imageMaxSizeLabel}."
 
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Idaho"
-msgstr "Idaho"
-
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/MyProfileIndex.ts
 msgid "Identity"
@@ -20114,6 +20129,11 @@ msgstr "Dacă îl lași gol, fila folosește pictograma aplicației sau pictogra
 msgid "If you leave it empty, those places show the Fluxer icon."
 msgstr "Dacă îl lași gol, în acele locuri apare pictograma Fluxer."
 
+#. Line on the network blocked screen when the network is on a list of networks the instance does not accept. The link is the support email address.
+#: src/features/auth/flow/AccountRestrictionScreen.tsx
+msgid "If you need help, email <0>{email}</0>."
+msgstr "Dacă ai nevoie de ajutor, scrie la <0>{email}</0>."
+
 #. Help on the setup token screen for someone who installed Fluxer without rexctl. FLUXER_SETUP_TOKEN and rexctl must not be translated.
 #: src/features/app/components/setup/SetupTokenStep.tsx
 msgid "If you run Fluxer without rexctl, set FLUXER_SETUP_TOKEN to a value of at least 32 characters that you choose, restart Fluxer, and enter that value here."
@@ -20221,12 +20241,6 @@ msgstr "Ignoră pauza impusă de modul lent al acestui canal."
 msgid "Ignore virtual"
 msgstr "Ignoră dispozitivele virtuale"
 
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Illinois"
-msgstr "Illinois"
-
 #. Media type chip shown in the media viewer info panel for static images.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #. Short label in the channel and chat embed image. Keep it concise.
@@ -20303,6 +20317,21 @@ msgstr "Încărcare imagine"
 #: src/features/user/components/settings_utils/section_registry/ChatSettingsSections.ts
 msgid "Images"
 msgstr "Imagini"
+
+#. Label in the sensitive content settings, shown when the Fluxer app for iPhone, iPad or Android sent the age on the Apple or Google account and it says the person is an adult.
+#: src/features/user/components/modals/tabs/privacy_safety_tab/AgeRangeSection.tsx
+msgid "Images and videos in 18+ channels show without the blur"
+msgstr "Imaginile și videoclipurile din canalele 18+ se afișează fără estompare"
+
+#. Note in the sensitive content settings for people whose media in 18+ channels is blurred by default. The Fluxer app is the app for iPhone, iPad or Android.
+#: src/features/user/components/modals/tabs/privacy_safety_tab/SensitiveContentTab.tsx
+msgid "Images and videos in 18+ channels start blurred. Click one to show it. If Apple or Google already knows you're an adult, you can share that once in the settings of the Fluxer app for iPhone, iPad or Android to skip the blur."
+msgstr "Imaginile și videoclipurile din canalele 18+ apar inițial estompate. Le poți afișa cu un clic. Dacă Apple sau Google știe deja că ești adult, poți partaja această informație o singură dată în setările aplicației Fluxer pentru iPhone, iPad sau Android ca să le vezi fără estompare."
+
+#. Note in the sensitive content settings for people whose media in 18+ channels is blurred by default. The Fluxer app is the app for iPhone, iPad or Android.
+#: src/features/user/components/modals/tabs/privacy_safety_tab/SensitiveContentTab.tsx
+msgid "Images and videos in 18+ channels start blurred. Click one to show it. If Apple or Google already knows you're an adult, you can share that once in the settings of the Fluxer app for iPhone, iPad or Android to skip the blur. <0>Learn more</0>"
+msgstr "Imaginile și videoclipurile din canalele 18+ apar inițial estompate. Le poți afișa cu un clic. Dacă Apple sau Google știe deja că ești adult, poți partaja această informație o singură dată în setările aplicației Fluxer pentru iPhone, iPad sau Android ca să le vezi fără estompare. <0>Află mai multe</0>"
 
 #: src/features/messaging/components/alerts/AttachmentPermissionDeniedModal.tsx
 msgid "Images pasted from your clipboard are sent as attachments, and you don't have permission to attach files in this channel."
@@ -20459,6 +20488,11 @@ msgstr "În canal"
 msgid "In channels I moderate"
 msgstr "În canalele pe care le moderez"
 
+#. Green status in the voice panel at the bottom of the channel list while you are connected to a stage channel. Same idea as In voice chat.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "In stage"
+msgstr "Într-un canal scenă"
+
 #. Last setup wizard screen, listing what else the admin panel has. Bluesky is a product name.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
 msgid "In the admin panel you can also set up a captcha, Bluesky sign-in, links to your terms and privacy policy, and more."
@@ -20479,6 +20513,17 @@ msgstr "În chatul vocal"
 #: src/features/user/components/modals/tabs/LanguageTab.tsx
 msgid "In-app dictionaries"
 msgstr "Dicționare în aplicație"
+
+#. Settings section title for options that control how voice and video calls behave.
+#: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
+msgid "In-call behavior"
+msgstr "Comportament în timpul apelurilor"
+
+#. Audio/video settings section for in-call behavior.
+#: src/features/user/components/settings_utils/section_registry/VoiceVideoSections.ts
+msgctxt "voice-video-settings-section"
+msgid "In-call behavior"
+msgstr "Comportament în timpul apelurilor"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/NotificationsIndex.ts
@@ -20628,12 +20673,6 @@ msgstr "Se indexează"
 msgid "Indexing channel"
 msgstr "Se indexează canalul"
 
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Indiana"
-msgstr "Indiana"
-
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
 msgid "Indicator"
@@ -20652,11 +20691,6 @@ msgstr "Indigo"
 #: src/features/user/utils/LocaleUtils.ts
 msgid "Indonesian"
 msgstr "Indoneziană"
-
-#. Mature-content option that uses the parent or community setting.
-#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/MatureContentSection.tsx
-msgid "Inherit"
-msgstr "Moștenit"
 
 #. Reply mention preference option in the community notification settings modal. Means use the account-wide reply mention preference instead of overriding it for this community.
 #: src/features/guild/components/modals/GuildNotificationSettingsModal.tsx
@@ -20960,12 +20994,6 @@ msgctxt "invite-noun"
 msgid "Invite"
 msgstr "Invitație"
 
-#. Button in the bottom left corner of a stage. Opens the invite modal for this stage.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgctxt "stage-prejoin-invite"
-msgid "Invite"
-msgstr ""
-
 #. Join source label on the community members page. Shows the invite code the member joined through, in parentheses.
 #: src/features/channel/components/guild_members_page/MemberTableRow.tsx
 msgid "Invite ({sourceInviteCode})"
@@ -21090,7 +21118,7 @@ msgstr "Invită persoane"
 msgid "Invite revoked"
 msgstr "Invitație revocată"
 
-#. Disabled button in the requests to speak panel after a moderator invited someone to speak, until that person accepts or declines.
+#. Disabled button in the raised hands panel after a moderator asked someone to come on stage, until that person says yes or no.
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Invite sent"
 msgstr ""
@@ -21110,11 +21138,6 @@ msgstr "Previzualizare imagine de fundal pentru invitație"
 msgid "Invite to community"
 msgstr "Invită în comunitate"
 
-#. Action for stage moderators that invites an audience member to become a speaker. The member has to accept before they are on stage.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Invite to speak"
-msgstr ""
-
 #. Title shown on an invite embed when the invite cannot be resolved due to a non-permanent failure.
 #: src/features/channel/components/InviteEmbed.tsx
 msgid "Invite unavailable"
@@ -21129,11 +21152,6 @@ msgstr "Comunitate doar cu invitație"
 #: src/features/channel/components/guild_members_page/MemberTableRow.tsx
 msgid "Invited by {inviterDisplay}"
 msgstr "Invitat de {inviterDisplay}"
-
-#. Status in the voice panel and on the stage controls for someone who was invited to speak and has not responded yet.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Invited to speak"
-msgstr ""
 
 #: src/features/invite/components/InviteListItem.tsx
 msgid "Inviter"
@@ -21219,12 +21237,6 @@ msgstr "Invitațiile către {communityName} sunt dezactivate momentan, deoarece 
 #: src/features/user/components/settings_utils/search_index/PaymentsIndex.ts
 msgid "Invoice"
 msgstr "Factură"
-
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Iowa"
-msgstr "Iowa"
 
 #: src/features/user/components/modals/tabs/DevicesTab.tsx
 msgid "IP address"
@@ -21321,10 +21333,12 @@ msgstr "Jitter"
 msgid "Jitter:"
 msgstr "Jitter:"
 
+#. Button that joins a stage channel as a listener. Its accessible name also names the channel.
 #. Button that joins the community the person is previewing.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/guild/components/visits/GuildPreviewNagbar.tsx
 #: src/features/user/components/settings_utils/section_registry/AppearanceSections.ts
+#: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Join"
 msgstr "Alătură-te"
 
@@ -21333,6 +21347,11 @@ msgstr "Alătură-te"
 msgctxt "voice-p2p-consent"
 msgid "Join"
 msgstr "Alătură-te"
+
+#. Accessible name of the Join button of a stage channel, read by screen readers. {channel} is the stage channel name.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Join {channel}"
+msgstr "Intră în {channel}"
 
 #. Accessible label of a button that joins a community. {communityName} is the community name.
 #. Nagbar button label that opens the official product community invite. communityName is the community name.
@@ -21399,15 +21418,10 @@ msgstr "Metodă de alăturare"
 msgid "Join on this device"
 msgstr "Alătură-te de pe acest dispozitiv"
 
-#. Switch label in the keyboard accessibility settings. When on, joining a peer-to-peer call skips the confirmation dialog.
+#. Switch label and settings search entry. When on, joining a peer-to-peer call skips the confirmation dialog.
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
 msgid "Join P2P calls without asking"
 msgstr "Intră în apeluri P2P fără confirmare"
-
-#. Button that joins a stage channel as a listener.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Join stage"
-msgstr ""
 
 #. Call-to-action button label on an in-progress call system message.
 #: src/features/channel/components/CallMessage.tsx
@@ -21466,6 +21480,11 @@ msgstr "Alătură-te canalului vocal"
 msgid "Join voice channels and hear others."
 msgstr "Alătură-te canalelor vocale și ascultă-i pe ceilalți."
 
+#. Line under the Join without starting option that stage moderators see on a stage that has not started.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Join without going live."
+msgstr "Te alături fără să intri în direct."
+
 #. Section header in the thread browser for threads the user joined.
 #: src/features/threads/utils/ThreadMessageDescriptors.ts
 msgid "Joined"
@@ -21475,6 +21494,11 @@ msgstr "Alăturat"
 #: src/features/channel/components/guild_members_page/MembersTableHeaderRow.tsx
 msgid "Joined {productName}"
 msgstr "Înscris pe {productName}"
+
+#. Button on the stage card at the top of the channel list while you are being connected to the stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Joining…"
+msgstr "Te alături…"
 
 #. Generic short action label that scrolls/navigates to a specific message.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
@@ -21601,12 +21625,6 @@ msgctxt "keyboard-key-name"
 msgid "Kana"
 msgstr "Kana"
 
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Kansas"
-msgstr "Kansas"
-
 #. Settings search entry description. One-line summary of what the settings search entry controls.
 #: src/features/user/components/settings_utils/search_index/DesktopSettingsIndex.ts
 msgid "Keep {productName} running when the window is closed"
@@ -21645,6 +21663,11 @@ msgstr "Păstrează tot"
 #: src/features/user/components/modals/tabs/SubscriptionsTab.tsx
 msgid "Keep grace period"
 msgstr "Păstrează perioada de grație"
+
+#. Button for a stage listener whom a moderator asked to come on stage, next to Go on stage. Says no and keeps them listening.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Keep listening"
+msgstr "Continuă să asculți"
 
 #. Primary button in the privacy setup modal when nothing is changed. Confirms the current settings.
 #: src/features/user/components/modals/PrivacySetupModal.tsx
@@ -21709,12 +21732,6 @@ msgstr "Păstrează dimensiunile și poziția ferestrei între reîncărcări"
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "Keep your perks going"
 msgstr "Păstrează-ți avantajele active"
-
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Kentucky"
-msgstr "Kentucky"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/KeybindsIndex.ts
@@ -22096,6 +22113,11 @@ msgstr ""
 msgid "Let /tts read your message aloud. Disabling the setting keeps those commands as regular text."
 msgstr "Permite ca /tts să-ți citească mesajul cu voce tare. Dezactivarea setării păstrează aceste comenzi ca text obișnuit."
 
+#. Switch at the top of the speaker requests panel for stage moderators. When on, everyone in the community can raise their hand in this stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Let anyone raise a hand"
+msgstr "Permite oricui să ridice mâna"
+
 #. Toggle label in the community privacy modal: allow DMs from bots that are in this community.
 #: src/features/guild/components/modals/GuildPrivacySettingsModal.tsx
 msgid "Let bots in this community DM you"
@@ -22158,6 +22180,16 @@ msgstr "Permite aplicației {productName} să-ți citească direct tastatura. Si
 #: src/features/theme_settings/components/DesktopWindowSection.tsx
 msgid "Lets custom CSS reveal transparent window regions after restarting the desktop app."
 msgstr "Permite CSS-ului personalizat să afișeze zone transparente ale ferestrei după repornirea aplicației desktop."
+
+#. Permission description in the role/permission editor for the Moderate stage permission at community scope.
+#: src/features/permissions/utils/PermissionLabelDescriptors.ts
+msgid "Lets members invite speakers, move speakers back to the audience, change the topic and start or end the stage in stage channels. Does not let them edit or delete channels."
+msgstr "Permite membrilor să invite vorbitori pe scenă, să mute vorbitorii înapoi la ascultători, să schimbe subiectul și să pornească sau să încheie scena în canalele scenă. Nu le permite să editeze sau să șteargă canale."
+
+#. Permission description in the channel-scoped permissions editor for the Moderate stage permission.
+#: src/features/permissions/utils/PermissionLabelDescriptors.ts
+msgid "Lets members invite speakers, move speakers back to the audience, change the topic and start or end this stage. Does not let them edit or delete the channel."
+msgstr "Permite membrilor să invite vorbitori pe această scenă, să mute vorbitorii înapoi la ascultători, să schimbe subiectul și să pornească sau să încheie această scenă. Nu le permite să editeze sau să șteargă canalul."
 
 #. Description under the Announcement channel switch in channel settings. Turning it on converts a text channel into an announcement channel. Publishing a message sends a copy of it to every channel in other communities that follows this one.
 #: src/features/channel/components/modals/channel_tabs/ChannelOverviewTab.tsx
@@ -22488,12 +22520,7 @@ msgstr "Listează-ți comunitatea în secțiunea „Explorează”, ca alții s�
 msgid "Listed in Explore"
 msgstr "Listată în secțiunea „Explorează”"
 
-#. Button on the live stage card above the channel list. Joins the stage as a listener.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Listen in"
-msgstr ""
-
-#. Status in the voice panel while you are in the audience of a stage.
+#. Heading above the people listening in a stage channel. The number of listeners follows it.
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Listening"
 msgstr ""
@@ -22533,11 +22560,6 @@ msgstr "În direct"
 msgctxt "operators-wall-status"
 msgid "Live"
 msgstr "Publicat"
-
-#. Label with a green dot at the top of the card that appears above the channel list while a stage in this community is live.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Live now"
-msgstr ""
 
 #. Setting in "Editor settings" of the quick CSS editor. When on, the app changes as you type.
 #: src/features/theme_settings/components/QuickCssEditorSettings.tsx
@@ -22737,18 +22759,17 @@ msgstr "Parolă pierdută"
 msgid "Loudness"
 msgstr "Volum"
 
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Louisiana"
-msgstr "Louisiana"
-
 #. Activity log value naming the low member verification level of a community.
 #. Member verification level option in the community moderation settings tab. Short standalone severity label.
 #: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogSharedMessages.ts
 msgid "Low"
 msgstr "Scăzut"
+
+#. Tooltip of the hand button for a stage listener whose hand is raised. Takes back their request to speak.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Lower hand"
+msgstr "Coboară mâna"
 
 #. Bullet point in the P2P call dialog. A benefit of peer-to-peer mode.
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
@@ -22788,12 +22809,6 @@ msgstr "A setat canalul să moștenească setarea pentru conținut matur"
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
 msgid "Mail"
 msgstr "E-mail"
-
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Maine"
-msgstr "Maine"
 
 #. Maintenance banner message shown after a planned status-page maintenance finishes. Keep the tone plain.
 #: src/features/app/components/layout/app_layout/nagbars/ScheduledMaintenanceNagbar.tsx
@@ -23118,12 +23133,6 @@ msgstr "Parametri de marketing"
 msgid "Markup & mentions"
 msgstr "Marcaje și mențiuni"
 
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Maryland"
-msgstr "Maryland"
-
 #. Label for a streaming privacy settings toggle.
 #: src/features/user/components/modals/tabs/appearance_tab/StreamerModeTab.tsx
 msgid "Mask community invite links"
@@ -23148,12 +23157,6 @@ msgstr "Maschează detaliile private înainte de a partaja ecranul sau streamul.
 #: src/features/user/components/modals/tabs/my_profile_tab/ProfileBadgeSettings.tsx
 msgid "Mask Visionary as subscription"
 msgstr "Maschează Visionary ca abonament"
-
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Massachusetts"
-msgstr "Massachusetts"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
@@ -23185,18 +23188,12 @@ msgstr "Comunitate pentru adulți"
 
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #. Generic title or label for content marked for mature audiences.
-#. Select label in the community moderation settings tab. Sensitive setting; keep neutral tone.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/channel/components/channel_header_components/developer_tools/OptionPresets.ts
-#: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 #: src/features/user/components/settings_utils/section_registry/PrivacySafetySections.ts
 msgid "Mature content"
 msgstr "Conținut matur"
-
-#: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
-msgid "Mature content & content warnings"
-msgstr "Conținut matur și avertismente de conținut"
 
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #: src/features/channel/components/channel_header_components/developer_tools/DeveloperOptionLabels.ts
@@ -23212,16 +23209,6 @@ msgstr "Blocare media cu conținut matur"
 #: src/features/moderation/components/alerts/MatureContentRejectedModal.tsx
 msgid "Mature content not allowed"
 msgstr "Conținutul matur nu este permis"
-
-#. Channel overview settings tab label, control, or validation message (name, topic, slowmode, voice region, mature content gate).
-#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/MatureContentSection.tsx
-msgid "Mature content override"
-msgstr "Suprascriere conținut matur"
-
-#. Label in the sensitive content settings, shown when mature content was unlocked in the Fluxer app for iPhone, iPad or Android, where the Apple or Google account confirmed that the person is an adult.
-#: src/features/user/components/modals/tabs/privacy_safety_tab/AgeRangeSection.tsx
-msgid "Mature content unlocked in the Fluxer app"
-msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #. Short label in the mature media gate details modal. Keep it concise.
@@ -23519,6 +23506,46 @@ msgstr "Membrii sunt vizibili după ce te alături."
 msgid "Members of a community"
 msgstr ""
 
+#. Description of the "Not 18+" choice in channel settings when the community is not 18+.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/AgeRestrictionSection.tsx
+msgid "Members of any age can open it."
+msgstr "Membrii de orice vârstă îl pot deschide."
+
+#. Description of the "Not 18+" choice in category settings when the community is not 18+.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/AgeRestrictionSection.tsx
+msgid "Members of any age can open its channels."
+msgstr "Membrii de orice vârstă îi pot deschide canalele."
+
+#. Description of the "18+" choice in channel settings.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/AgeRestrictionSection.tsx
+msgid "Members see an 18+ notice before they open it. Members under 18 can't open it."
+msgstr "Membrii văd o notificare 18+ înainte să îl deschidă. Membrii sub 18 ani nu îl pot deschide."
+
+#. Description of the "18+" choice in category settings. "Its channels" are the channels in this category.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/AgeRestrictionSection.tsx
+msgid "Members see an 18+ notice before they open its channels. Members under 18 can't open them."
+msgstr "Membrii văd o notificare 18+ înainte să îi deschidă canalele. Membrii sub 18 ani nu le pot deschide."
+
+#. Shown in channel settings when the channel has no warning of its own but its category has one. {categoryName} is the category name chosen by the community. The warning text follows below.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/ContentWarningSection.tsx
+msgid "Members see the {categoryName} category's warning."
+msgstr "Membrii văd avertismentul categoriei {categoryName}."
+
+#. Shown in channel or category settings when it has no warning of its own but the community has one. The warning text follows below.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/ContentWarningSection.tsx
+msgid "Members see the community's warning."
+msgstr "Membrii văd avertismentul comunității."
+
+#. Description under the "18+ community" switch in the community moderation settings tab. Explore is the public community directory.
+#: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
+msgid "Members under 18 can't open any of its channels, and the community isn't shown in Explore. Channels you set to not 18+ open for adults without the 18+ notice."
+msgstr "Membrii sub 18 ani nu pot deschide niciunul dintre canalele ei, iar comunitatea nu apare în Explorează. Canalele pe care le setezi la „Nu e 18+” se deschid pentru adulți fără notificarea 18+."
+
+#. Description under the "18+ community" switch in the community moderation settings tab on a self-hosted instance without Explore.
+#: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
+msgid "Members under 18 can't open any of its channels. Channels you set to not 18+ open for adults without the 18+ notice."
+msgstr "Membrii sub 18 ani nu pot deschide niciunul dintre canalele ei. Canalele pe care le setezi la „Nu e 18+” se deschid pentru adulți fără notificarea 18+."
+
 #. Help text of the moderated switch in the forum tag editor.
 #: src/features/forum/utils/ForumMessageDescriptors.ts
 msgid "Members who can manage posts can add or remove it."
@@ -23573,6 +23600,11 @@ msgstr "Insigne mențiuni"
 msgid "Mention controls"
 msgstr "Comenzi mențiuni"
 
+#. Checkbox in the go live dialog. When on, everyone in the community gets a mention when the stage goes live.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Mention everyone in this community"
+msgstr "Menționează pe toată lumea din această comunitate"
+
 #. Permission description in the role/permission editor for the Mention Everyone permission. Notes that this overrides the per-role "mentionable" flag.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Mention everyone or any role (even if the role isn't set to be mentionable)."
@@ -23616,11 +23648,6 @@ msgstr "Mențiuni"
 #: src/features/user/components/modals/tabs/component_gallery_tab/MarkdownTab.tsx
 msgid "Mentions and timestamps"
 msgstr "Mențiuni și marcaje temporale"
-
-#. Helper text under the Notify everyone switch in the start stage dialog.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Mentions everyone in this community."
-msgstr ""
 
 #. Description text in the recent mentions page. Preserve {recentMentionsRetentionDays}; it is inserted by code.
 #: src/features/messaging/components/pages/RecentMentionsPage.tsx
@@ -23991,16 +24018,15 @@ msgstr "MFA"
 msgid "Mic"
 msgstr "Microfon"
 
+#. Secondary button for stage moderators on a stage that has not started. Joins the stage without making it live, for example for a sound check.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Mic check first"
+msgstr "Testează mai întâi microfonul"
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/utils/UserMessageDescriptors.ts
 msgid "Mic test"
 msgstr "Test microfon"
-
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Michigan"
-msgstr "Michigan"
 
 #. Name of the macOS Microphone permission. Use the name macOS shows under System Settings, Privacy & Security in this language.
 #. Screen-share audio summary on a video device share whose audio comes from an unnamed microphone.
@@ -24083,12 +24109,6 @@ msgstr "Minimizează în bara de sistem"
 msgid "Minimize window"
 msgstr "Minimizează fereastra"
 
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Minnesota"
-msgstr "Minnesota"
-
 #. Switch label in the camera preview modal for flipping the local camera preview horizontally.
 #. Switch label in the video tab for flipping the local camera preview horizontally.
 #: src/features/user/components/modals/tabs/UserVideoTab.tsx
@@ -24112,18 +24132,6 @@ msgstr "Lipsește client_id"
 #: src/features/auth/components/pages/SsoCallbackPage.tsx
 msgid "Missing SSO code. Sign in again."
 msgstr "Codul SSO lipsește. Conectează-te din nou."
-
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Mississippi"
-msgstr "Mississippi"
-
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Missouri"
-msgstr "Missouri"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/LanguageIndex.ts
@@ -24212,6 +24220,11 @@ msgstr "Parcursuri de produs simulate"
 msgid "Mod"
 msgstr "Mod"
 
+#. Permission name: makes a member a stage moderator, who decides who speaks in a stage channel and can start or end the stage. A stage channel is a voice channel where a few speakers talk and everyone else listens.
+#: src/features/permissions/utils/PermissionLabelDescriptors.ts
+msgid "Moderate stage"
+msgstr "Moderează scena"
+
 #. Permission category for moderation actions against members or messages.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Moderation"
@@ -24237,12 +24250,6 @@ msgstr "Acțiunile de moderare în {communityName} necesită autentificare în d
 #: src/features/user/components/settings_utils/section_registry/ChatSettingsSections.ts
 msgid "Moderator"
 msgstr "Moderator"
-
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Montana"
-msgstr "Montana"
 
 #. Short label in the authentication date of birth field. Keep the tone plain and specific.
 #: src/features/auth/flow/DateOfBirthField.tsx
@@ -24477,10 +24484,10 @@ msgstr "Mută linia sus sau jos când cursorul nu e pe un număr"
 msgid "Move to"
 msgstr "Mută în"
 
-#. Menu item that moves a stage speaker back to the audience and turns off their camera and screen share. Moderators can use it on other speakers.
+#. Menu item that takes someone off the stage so they listen again, and turns off their camera and screen share. Moderators can use it on anyone on stage.
 #: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Move to audience"
-msgstr ""
+msgid "Move to listeners"
+msgstr "Mută la ascultători"
 
 #. Submenu label that moves the selected participant or content into another channel.
 #. Submenu label that moves the selected participant or content into another channel.
@@ -24554,15 +24561,30 @@ msgstr "Autentificare multifactor"
 msgid "Multi-line"
 msgstr "Mai multe linii"
 
-#. Label in the composer typing row when the names of the people typing do not fit.
-#: src/features/typing/rolling/RollingTypingText.tsx
-msgid "Multiple people are typing..."
-msgstr "Mai multe persoane scriu…"
-
 #. Category dropdown option in the "Explore" tab in community settings.
 #: src/features/guild/components/modals/guild_tabs/GuildDiscoveryTab.tsx
 msgid "Music"
 msgstr "Muzică"
+
+#. Tooltip of the stage music button while streamer mode turns off sounds.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Music is off in streamer mode"
+msgstr "Muzica este oprită în modul streamer"
+
+#. Tooltip of the stage music button while the stage is live. The music only plays while people wait for the stage to start, so the button does nothing until the stage ends.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Music is off while the stage is live"
+msgstr "Muzica este oprită cât timp scena este în direct"
+
+#. Tooltip of the stage music button while you are deafened. The button does nothing then, and the music comes back as before when you undeafen.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Music is off while you are deafened"
+msgstr "Muzica este oprită cât timp ai sunetul dezactivat"
+
+#. Tooltip of the stage music button while you are on stage with your microphone on, so the other people do not hear the music through your microphone.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Music is off while your mic is on"
+msgstr "Muzica este oprită cât timp ai microfonul pornit"
 
 #. Folder icon option in the community-folder settings modal: a music note shape.
 #: src/features/guild/components/modals/GuildFolderSettingsModal.tsx
@@ -24724,11 +24746,6 @@ msgstr "Dezactivează microfonul altor membri în canalele vocale, pentru toată
 #: src/features/user/components/settings_utils/section_registry/AppearanceSections.ts
 msgid "Mute sounds"
 msgstr "Dezactivează sunetele"
-
-#. Button for a stage listener that silences the stage for them only.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Mute stage"
-msgstr ""
 
 #. Action that mutes notifications and unread badges for a thread.
 #: src/features/threads/utils/ThreadMessageDescriptors.ts
@@ -24892,7 +24909,7 @@ msgstr "Motorul meu de căutare"
 #. Button shown while messaging is paused on the current account, and the title of the help dialog it opens. The email describing the quick step asks the user to send a text message from their phone. This is for users who could not send that text, and also for users who sent it and nothing happened. The translation should cover both. Also used as the subject of the support email.
 #: src/features/user/utils/MessagingPausedHelpEmail.ts
 msgid "My text didn't go through"
-msgstr "SMS-ul meu nu a ajuns"
+msgstr "Mesajul meu nu a ajuns"
 
 #. Short label in the add custom search engine modal. Keep it concise.
 #: src/features/user/components/modals/tabs/chat_settings_tab/AddCustomSearchEngineModal.tsx
@@ -25044,12 +25061,6 @@ msgstr "Navigare"
 msgid "Navigation keybinds"
 msgstr "Comenzi rapide de navigare"
 
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Nebraska"
-msgstr "Nebraska"
-
 #. Short prompt shown near links that open account registration.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Need an account?"
@@ -25099,12 +25110,6 @@ msgstr "Rețea și performanță"
 #: src/features/app/components/dialogs/shared/PermissionComponents.tsx
 msgid "Neutral (inherit)"
 msgstr "Neutru (moștenit)"
-
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Nevada"
-msgstr "Nevada"
 
 #. Generic short option label for "never" in time / frequency dropdowns.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
@@ -25199,18 +25204,6 @@ msgstr "Formular e-mail nou"
 msgid "New group"
 msgstr "Grup nou"
 
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "New Hampshire"
-msgstr "New Hampshire"
-
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "New Jersey"
-msgstr "New Jersey"
-
 #. Menu action on a sent gift in the gift inventory. Makes a new link and the old link stops working at once.
 #: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
 msgid "New link"
@@ -25236,12 +25229,6 @@ msgstr "Mesaj nou"
 #: src/features/user/components/settings_utils/section_registry/AccessibilitySections.ts
 msgid "New messages"
 msgstr "Mesaje noi"
-
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "New Mexico"
-msgstr "New Mexico"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/VoiceVideoIndex.ts
@@ -25305,12 +25292,6 @@ msgstr "Firele noi nu vor mai apărea în lista de canale după această perioad
 msgid "New users can't join right now. You can still create an account or sign in, then try this link again later."
 msgstr "Utilizatorii noi nu se pot alătura momentan. Poți crea în continuare un cont sau te poți conecta, apoi încearcă din nou acest link mai târziu."
 
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "New York"
-msgstr "New York"
-
 #: src/features/channel/components/channel_search_results/ChannelSearchResultsShared.tsx
 msgid "Newest"
 msgstr "Cele mai noi"
@@ -25337,6 +25318,11 @@ msgstr "Următorul"
 #: src/features/messaging/components/modals/media_modal/shared.ts
 msgid "Next attachment"
 msgstr "Atașamentul următor"
+
+#. Security settings: second paragraph of the confirmation modal for turning on passkey-based two-factor authentication. The button below it opens the passkey prompt of the browser or device.
+#: src/features/user/components/modals/tabs/account_security_tab/SecurityTab.tsx
+msgid "Next, use one of your passkeys to check that it works. Two-factor authentication turns on only after that."
+msgstr "Apoi folosește una dintre cheile tale de acces ca să verifici că funcționează. Autentificarea în doi pași se activează abia după aceea."
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #. Short label in the rename channel modal. Keep it concise.
@@ -25724,7 +25710,9 @@ msgstr "Nicio postare corespunzătoare"
 msgid "No mentions yet"
 msgstr "Încă nu există mențiuni"
 
+#. Toast shown in a voice call when the microphone cannot start because no input device is connected. The mute state still changes.
 #: src/features/user/components/modals/tabs/UserVoiceTab.tsx
+#: src/features/voice/utils/VoiceSharedMessageDescriptors.ts
 msgid "No microphone found"
 msgstr "Nu s-a găsit niciun microfon"
 
@@ -25834,10 +25822,10 @@ msgstr "Nu ai un kit de recuperare? Cere administratorului acestei instanțe un 
 msgid "No remaining recipients to create a group DM with."
 msgstr "Nu mai sunt destinatari cu care să creezi un DM de grup."
 
-#. Title of the empty requests to speak panel that stage moderators see when nobody is asking to speak.
+#. Title of the empty speaker requests panel that stage moderators see when no hand is raised.
 #: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "No requests"
-msgstr ""
+msgid "No requests yet"
+msgstr "Nicio cerere deocamdată"
 
 #. Error thrown when a message search returns an empty HTTP body. Reaches the user as a toast or inline error.
 #: src/features/search/utils/SearchUtils.ts
@@ -25977,6 +25965,11 @@ msgstr "Niciun fir de discuție nu corespunde"
 msgid "No timer"
 msgstr "Fără temporizator"
 
+#. Title line of the stage card at the top of the channel list while you wait in a stage that has not started, in place of the stage topic.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "No topic yet"
+msgstr "Niciun subiect deocamdată"
+
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #: src/features/channel/components/channel_header_components/developer_tools/ToolsMenu.tsx
 msgid "No trusted domains"
@@ -26063,15 +26056,20 @@ msgstr "Nimeni nu se poate înregistra singur. Creezi linkuri de invitație în 
 msgid "Nobody has reacted with this yet."
 msgstr "Nimeni nu a reacționat încă cu acest emoji."
 
-#. Shown in the audience section of a stage when nobody is listening.
+#. Shown under the Listening heading of a stage when nobody is listening. Same words as the zero count on the stage card.
 #: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Nobody is listening yet."
-msgstr ""
+msgid "Nobody is listening yet"
+msgstr "Încă nu ascultă nimeni"
 
-#. Shown in the speakers section of a live stage when nobody is on stage.
+#. Short line under a stage channel in the channel list and on the stage card at the top of the channel list, when nobody is on stage. Also shown once the stage has ended.
 #: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Nobody is speaking right now."
-msgstr ""
+msgid "Nobody is on stage"
+msgstr "Nu e nimeni pe scenă"
+
+#. Shown under the On stage heading and on the stage screen before joining, when a live stage has nobody on stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Nobody is on stage."
+msgstr "Nu e nimeni pe scenă."
 
 #: src/features/channel/components/guild_members_page/MembersTableEmptyState.tsx
 msgid "Nobody matches that search."
@@ -26128,22 +26126,30 @@ msgstr "Fără"
 msgid "None (normal behavior)"
 msgstr "Niciunul (comportament normal)"
 
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "North Carolina"
-msgstr "Carolina de Nord"
-
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "North Dakota"
-msgstr "Dakota de Nord"
-
 #. Short label in the language and locale names. Keep it concise.
 #: src/features/user/utils/LocaleUtils.ts
 msgid "Norwegian"
 msgstr "Norvegiană"
+
+#. 18+ choice in channel or category settings. The channel is not marked 18+.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/AgeRestrictionSection.tsx
+msgid "Not 18+"
+msgstr "Nu e 18+"
+
+#. Description of the "Same as the category" 18+ choice when the category is currently not 18+.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/AgeRestrictionSection.tsx
+msgid "Not 18+ right now. Changes when the category changes."
+msgstr "Nu e 18+ acum. Se schimbă când se schimbă categoria."
+
+#. Description of the "Same as the category" 18+ choice when the category is not 18+ but the whole community is 18+. Members under 18 are kept out of every channel of an 18+ community.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/AgeRestrictionSection.tsx
+msgid "Not 18+ right now. Changes when the category changes. Members under 18 can't open any channel in an 18+ community."
+msgstr "Nu e 18+ acum. Se schimbă când se schimbă categoria. Membrii sub 18 ani nu pot deschide niciun canal dintr-o comunitate 18+."
+
+#. Description of the "Same as the community" 18+ choice when the community is currently not 18+.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/AgeRestrictionSection.tsx
+msgid "Not 18+ right now. Changes when the community setting changes."
+msgstr "Nu e 18+ acum. Se schimbă când se schimbă setarea comunității."
 
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #: src/features/channel/components/channel_header_components/developer_tools/OptionPresets.ts
@@ -26400,11 +26406,6 @@ msgstr "Notificările nu sunt acceptate"
 msgid "Notify"
 msgstr "Notifică"
 
-#. Switch in the start stage dialog that mentions everyone in the community when the stage starts.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Notify @everyone"
-msgstr ""
-
 #. Description text in the channel and chat autocomplete mention. Keep the tone plain and specific.
 #: src/features/channel/components/AutocompleteMention.tsx
 msgid "Notify everyone online who has permission to view this channel."
@@ -26470,13 +26471,10 @@ msgstr "Obiecte"
 #. Activity log value meaning the explicit content filter of a community is turned off.
 #. Channel overview settings tab label, control, or validation message (name, topic, slowmode, voice region, mature content gate).
 #. Explicit content filter option in the community moderation settings tab. Short standalone label meaning disabled.
-#. Mature content option in the community moderation settings tab.
-#. Mature-content option that leaves this channel ungated.
 #. Off state suffix appended to the reply bar mention toggle label.
 #. Review value when a feature is turned off.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
 #: src/features/channel/components/ChannelReplyBar.tsx
-#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/MatureContentSection.tsx
 #: src/features/channel/components/modals/channel_tabs/channel_overview_tab/SlowmodeControl.tsx
 #: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogSharedMessages.ts
@@ -26515,12 +26513,6 @@ msgstr "Instanță oficială"
 msgid "Offline"
 msgstr "Offline"
 
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Ohio"
-msgstr "Ohio"
-
 #. Native desktop dialog button that closes the dialog saying the app is up to date.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "OK"
@@ -26530,12 +26522,6 @@ msgstr "OK"
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Okay"
 msgstr "OK"
-
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Oklahoma"
-msgstr "Oklahoma"
 
 #. Review row label for automatic attachment expiry.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
@@ -26563,14 +26549,10 @@ msgstr "Cele mai vechi"
 msgid "Oldest first"
 msgstr "Cele mai vechi mai întâi"
 
-#. Mature content option in the community moderation settings tab.
-#. Mature-content option that marks this channel for mature content.
 #. On state suffix appended to the reply bar mention toggle label.
 #. Review value when a feature is turned on.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
 #: src/features/channel/components/ChannelReplyBar.tsx
-#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/MatureContentSection.tsx
-#: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
 msgid "On"
 msgstr "Activat"
 
@@ -26599,6 +26581,11 @@ msgstr "pe linia"
 #: src/features/theme_settings/components/QuickCssReference.tsx
 msgid "On screen now"
 msgstr "Pe ecran acum"
+
+#. Heading above the people who can talk in a stage channel. The number of people on stage follows it.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "On stage"
+msgstr "Pe scenă"
 
 #. Hint under the checkbox "I'm buying for a business" in the checkout dialogs. The payment page is the card payment page that opens after this dialog. VAT ID is the company's value-added tax number, use the usual local term.
 #: src/features/premium/components/BusinessPurchaseField.tsx
@@ -26778,6 +26765,16 @@ msgstr "Doar moderatorii pot aplica această etichetă."
 msgid "Only moderators can use this tag"
 msgstr "Doar moderatorii pot folosi această etichetă"
 
+#. Tooltip on the disabled screen share button in a stage for someone in the audience.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Only people on stage can share their screen"
+msgstr "Doar cei de pe scenă își pot partaja ecranul"
+
+#. Tooltip on the disabled camera button in a stage for someone in the audience.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Only people on stage can turn on the camera"
+msgstr "Doar cei de pe scenă pot porni camera"
+
 #. Gift claim rule label. When on, people who already have the paid plan cannot claim the gift. premiumProductName is the paid plan name.
 #: src/features/gift/utils/GiftMessageDescriptors.ts
 msgid "Only people without {premiumProductName}"
@@ -26827,7 +26824,7 @@ msgstr "Afișează previzualizările mesajelor doar pentru DM-urile cu mesaje ne
 msgid "Only speakers"
 msgstr "Doar difuzoare"
 
-#. Line under the "requested to speak" message in the stage chat. That message is shown only to stage moderators and only on their device.
+#. Line under the "raised a hand" message in the stage chat. That message is shown only to stage moderators and only on their device.
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Only stage moderators can see this."
 msgstr ""
@@ -27339,7 +27336,9 @@ msgid "Open software center"
 msgstr "Deschide centrul software"
 
 #. Button on the profile card that shows someone is in a stage channel. Shown when you are already in the same stage.
+#. Button on the stage card at the top of the channel list. Shown instead of Join while you are in that stage or cannot connect to it, and you are looking at another channel.
 #: src/features/user/components/profile/VoiceActivityCard.tsx
+#: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Open stage"
 msgstr ""
 
@@ -27665,12 +27664,6 @@ msgstr "Ordonată"
 #: src/features/user/components/settings_utils/search_index/ChatSettingsIndex.ts
 msgid "Ordered upload"
 msgstr "Încărcare ordonată"
-
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Oregon"
-msgstr "Oregon"
 
 #. Error message in the channel and chat reply preview.
 #: src/features/channel/components/ReplyPreview.tsx
@@ -28247,6 +28240,11 @@ msgstr "Plățile sunt temporar indisponibile. Încearcă din nou peste câteva 
 msgid "Payments are unavailable"
 msgstr "Plățile nu sunt disponibile"
 
+#. Settings search synonym. Used to match this term when the user types it in the settings search bar.
+#: src/features/user/components/settings_utils/search_index/VoiceVideoIndex.ts
+msgid "Peer-to-peer"
+msgstr "Peer-to-peer"
+
 #. Status badge for the application to Explore, shown in the "Explore" tab in community settings. The application is awaiting staff review.
 #. Tab label in the DM friends view showing pending friend requests.
 #: src/features/channel/components/direct_message/DMFriendsView.tsx
@@ -28258,12 +28256,6 @@ msgstr "În așteptare"
 #: src/features/channel/components/friends/views/PendingFriendsView.tsx
 msgid "Pending friend requests show up here."
 msgstr "Cererile de prietenie în așteptare apar aici."
-
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Pennsylvania"
-msgstr "Pennsylvania"
 
 #. Community settings sidebar category grouping members, invites, and bans.
 #. Quick switcher section header listing user candidates.
@@ -28333,6 +28325,11 @@ msgstr "Persoanele din comunitățile tale trebuie să îți fie prieteni înain
 #: src/features/user/components/modals/PrivacySetupModal.tsx
 msgid "People need to be your friend before they can message you. They can still send you a friend request."
 msgstr "Oamenii trebuie să îți fie prieteni înainte de a-ți putea trimite mesaje. Încă îți pot trimite o cerere de prietenie."
+
+#. Text under the title of the start stage dialog. Explains where the stage topic shows up.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "People see the topic in the channel list and on the stage."
+msgstr "Subiectul apare în lista de canale și pe scenă."
 
 #. Setup wizard body for choosing the instance name.
 #: src/features/app/components/setup/SetupNameStep.tsx
@@ -28559,11 +28556,6 @@ msgstr "Alege un plan, iar beneficiile tale se activează imediat după finaliza
 #: src/features/search/components/modals/SearchProviderPickerModal.tsx
 msgid "Pick a reverse image search provider"
 msgstr "Alege un furnizor de căutare inversă a imaginii"
-
-#. Line under the Start stage option that stage moderators see on a stage that has not started.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Pick a topic and go live."
-msgstr ""
 
 #. Title of the picker modal when choosing a translation provider.
 #: src/features/search/components/modals/SearchProviderPickerModal.tsx
@@ -28918,11 +28910,6 @@ msgstr "Poloneză"
 #: src/features/voice/utils/VoiceSharedMessageDescriptors.ts
 msgid "Pop back in"
 msgstr "Readu în aplicație"
-
-#. Button next to the stage controls, or stage menu item at narrow widths, that opens the stage in a separate window.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Pop out"
-msgstr ""
 
 #. Tooltip / aria label on the voice call footer button that opens the call in a separate window.
 #: src/features/voice/components/VoiceCallCornerControls.tsx
@@ -29634,10 +29621,20 @@ msgstr "Cumpără cadouri {premiumProductName} pentru altcineva"
 msgid "Purchase history"
 msgstr "Istoric achiziții"
 
+#. Column heading in the downloaded spreadsheet of gift links. The date and time each gift was bought, in UTC.
+#: src/features/gift/utils/GiftLinkExport.ts
+msgid "Purchased"
+msgstr "Data achiziției"
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
 msgid "Purchased gifts"
 msgstr "Cadouri cumpărate"
+
+#. Line on a gift in the gift inventory. date is the date and time the gift was bought. Hovering it shows the full date and time with seconds.
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
+msgid "Purchased on {date}"
+msgstr "Cumpărat pe {date}"
 
 #. Modal body shown on a self-hosted instance when purchases are disabled for the account.
 #: src/features/app/components/dialogs/components/plutonium/hooks/useCheckoutActions.tsx
@@ -29953,6 +29950,16 @@ msgstr "Butoanele radio permit selectarea unei singure opțiuni dintr-un grup."
 msgid "Radio group"
 msgstr "Grup de butoane radio"
 
+#. Tooltip of the hand button for a stage listener. Asks the moderators to let them speak.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Raise hand"
+msgstr "Ridică mâna"
+
+#. Heading of the panel that lists stage listeners who raised their hand, followed by how many there are. Also the label of the button that opens it. Shown to stage moderators.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Raised hands"
+msgstr "Mâini ridicate"
+
 #. Tooltip of the disabled hand button for a stage listener when the moderators do not allow requests to speak.
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Raising your hand is turned off"
@@ -30061,6 +30068,11 @@ msgstr "Citește nota de confidențialitate a releului de notificări"
 #: src/features/user/components/settings_utils/section_registry/AccessibilitySections.ts
 msgid "Reading speed"
 msgstr "Viteză de citire"
+
+#. Title of the dialog a stage moderator fills in to go live, shown under the illustration, above the topic field.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Ready to go live?"
+msgstr "Intri în direct?"
 
 #. Heading of the gift inventory section with bought gifts that have not been sent yet.
 #. Status of a gift in the downloaded spreadsheet of gift links. The gift has no working link.
@@ -30561,11 +30573,11 @@ msgstr "Reține dimensiunea și poziția ferestrei"
 #. Action label for removing the selected item from a list or relationship.
 #. Action label for removing the selected item from a list or relationship.
 #. Action label for removing the selected item from a list or relationship.
+#. Button in the sensitive content settings, and in its dialog, that removes the age the Fluxer app sent from the Apple or Google account.
 #. Button label for removing the current webhook avatar image.
 #. Button or menu action label in the channel and chat message reactions sheet. Keep it concise. Keep the tone plain and specific.
 #. Button that clears the default reaction or deletes a tag in forum settings.
 #. Button that removes a branding image in the setup wizard.
-#. Confirm button in the dialog that removes the mature content unlock from the Fluxer app.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #. Short label in the shared app saved message missing card. Keep the tone plain and specific.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
@@ -30634,11 +30646,6 @@ msgstr "Elimini toate reacțiile {emojiNameWithColons} de pe acest mesaj?"
 #: src/features/channel/components/MessageActionUtils.tsx
 msgid "Remove all reactions"
 msgstr "Elimină toate reacțiile"
-
-#. Button in the sensitive content settings that opens a confirmation to remove the mature content unlock that came from the Fluxer app for iPhone, iPad or Android.
-#: src/features/user/components/modals/tabs/privacy_safety_tab/AgeRangeSection.tsx
-msgid "Remove app unlock"
-msgstr ""
 
 #. Button or menu action label in the channel attachment area. Keep it concise. Keep the tone plain and specific.
 #: src/features/channel/components/ChannelAttachmentArea.tsx
@@ -30814,10 +30821,10 @@ msgstr "Elimină stickerul"
 msgid "Remove tag {tag}"
 msgstr "Elimină eticheta {tag}"
 
-#. Title of the confirmation shown before removing the mature content unlock that came from the Fluxer app for iPhone, iPad or Android.
+#. Title of the dialog shown before removing the age that the Fluxer app for iPhone, iPad or Android sent from the Apple or Google account.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/AgeRangeSection.tsx
-msgid "Remove the app unlock?"
-msgstr ""
+msgid "Remove the age we got from Apple or Google?"
+msgstr "Elimini vârsta primită de la Apple sau Google?"
 
 #. Error under the "Quote on the wall" field when the quote has invisible characters, text direction controls or stacked accent marks.
 #: src/features/premium/components/operator_pass/OperatorPassWallQuoteField.tsx
@@ -31314,9 +31321,7 @@ msgid "Request export"
 msgstr "Solicită exportul"
 
 #. Permission name: allows members in the audience of a stage channel to ask to become a speaker. A stage channel is a voice channel where a few speakers talk and everyone else listens.
-#. Tooltip of the hand button for a stage listener. Asks the moderators to let them speak.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
-#: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Request to speak"
 msgstr ""
 
@@ -31328,16 +31333,6 @@ msgstr "Domenii de autorizare solicitate"
 #: src/features/user/components/settings_utils/section_registry/PrivacySafetySections.ts
 msgid "Requests"
 msgstr "Cereri"
-
-#. Heading of the list of stage listeners who asked to speak. Also the label of the button that opens it. Shown to stage moderators.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Requests to speak"
-msgstr ""
-
-#. Line under No requests in the empty requests to speak panel for stage moderators.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Requests to speak will show up here."
-msgstr ""
 
 #. Switch label in the community moderation settings tab. Requires moderators to have two-factor auth enabled before they can ban, kick, time out, or delete messages. Security-sensitive; keep tone plain.
 #: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
@@ -32074,12 +32069,6 @@ msgstr "Derulează înapoi {defaultSeekAmount} secunde"
 msgid "rexctl printed the token when it finished. Run this on your server to show it again."
 msgstr "rexctl a afișat tokenul când a terminat. Rulează asta pe serverul tău pentru a-l afișa din nou."
 
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Rhode Island"
-msgstr "Rhode Island"
-
 #. Card alignment option that aligns content to the right.
 #: src/features/ui/card_alignment_controls/CardAlignmentControls.tsx
 #: src/features/user/components/modals/tabs/component_gallery_tab/OverlaysTab.tsx
@@ -32313,6 +32302,16 @@ msgstr "Siguranță"
 msgid "Same as language"
 msgstr "La fel ca limba"
 
+#. 18+ choice in channel settings. The channel follows its category and changes when the category changes. {categoryName} is the category name chosen by the community.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/AgeRestrictionSection.tsx
+msgid "Same as the {categoryName} category"
+msgstr "La fel ca categoria {categoryName}"
+
+#. 18+ choice in channel or category settings. The channel follows the community 18+ setting and changes when it changes.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/AgeRestrictionSection.tsx
+msgid "Same as the community"
+msgstr "La fel ca comunitatea"
+
 #. Profile timezone difference text. The target user's timezone currently matches the viewer's timezone.
 #: src/features/user/components/popouts/UserProfileShared.tsx
 msgid "Same time as you"
@@ -32479,7 +32478,7 @@ msgstr "Salvări: <0>{countLabel}</0>"
 
 #: src/features/channel/components/direct_message/DMWelcomeSection.tsx
 msgid "Say hi to <0>{displayName}</0>. Your DM starts here."
-msgstr "DM-ul tău cu <0>{displayName}</0> începe aici. Salută!"
+msgstr "Spune-i \"Bună\" lui <0>{displayName}</0>. Conversația voastră începe aici."
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/AppearanceSections.ts
@@ -32516,6 +32515,12 @@ msgstr "Domeniu"
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Scopes"
 msgstr "Domenii"
+
+#. Short label on the screen share button in the voice panel at the bottom of the channel list, in a stage channel.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgctxt "stage-voice-panel"
+msgid "Screen"
+msgstr "Ecran"
 
 #. Section heading for screen-reader related accessibility settings.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
@@ -34491,6 +34496,11 @@ msgstr "Shift"
 msgid "Shift expand"
 msgstr "Extindere cu Shift"
 
+#. Second line of the tooltip on the DM voice and video call buttons when no call is running yet. Holding Shift while clicking starts the call without ringing the other people.
+#: src/features/channel/components/channel_header_components/CallButtons.tsx
+msgid "Shift-click to call without ringing"
+msgstr "Shift + clic pentru apel fără sonerie"
+
 #. Short label in the markdown tab. Keep it concise.
 #: src/features/user/components/modals/tabs/component_gallery_tab/MarkdownTab.tsx
 msgid "Short date"
@@ -34582,15 +34592,12 @@ msgstr "Afișează #operators"
 msgid "Show a {productName} icon in the system tray or menu bar"
 msgstr "Afișează o pictogramă {productName} în bara de sistem sau în bara de meniu"
 
-#. Switch label in the community moderation settings tab. Toggles a consent prompt before entering any channel.
+#. Switch label in channel, category and community settings that turns on a content warning.
+#. Switch label in channel, category and community settings that turns on a content warning.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/ContentWarningSection.tsx
 #: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
 msgid "Show a content warning"
 msgstr "Afișează un avertisment de conținut"
-
-#. Channel overview settings tab label, control, or validation message (name, topic, slowmode, voice region, mature content gate).
-#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/MatureContentSection.tsx
-msgid "Show a content warning in this channel"
-msgstr "Afișează un avertisment de conținut în acest canal"
 
 #. Settings search entry description. One-line summary of what the setting controls.
 #: src/features/user/components/settings_utils/search_index/AdvancedSettingsIndex.ts
@@ -34619,6 +34626,11 @@ msgstr "Afișează „Activ acum” pe ecranul principal pentru a vedea prieteni
 #: src/features/messaging/components/popouts/inbox/OtherAccountsInboxSection.tsx
 msgid "Show activity on other accounts"
 msgstr "Afișează activitatea pe alte conturi"
+
+#. Button on the stage card at the top of the channel list right after you hid it. Brings the card back. The card closes on your next click elsewhere.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Show again"
+msgstr "Arată din nou"
 
 #. macOS app menu item that shows the windows of every hidden app again. Use the standard macOS term.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
@@ -34907,9 +34919,11 @@ msgstr "Afișează mai întâi cele mai relevante mesaje"
 msgid "Show muted channels"
 msgstr "Afișează canalele puse pe silențios"
 
+#. Checkbox in the stage more options menu for speakers. When on, your own camera tile shows on the stage.
 #. Toggle label in the mobile video settings bottom sheet. Controls whether the local camera tile is visible.
 #: src/features/voice/components/bottomsheets/VoiceSettingsBottomSheets.tsx
 #: src/features/voice/components/VoiceSettingsMenus.tsx
+#: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Show my own camera"
 msgstr "Afișează-mi propria cameră"
 
@@ -35004,6 +35018,12 @@ msgstr ""
 #: src/features/user/components/modals/tabs/advanced_settings_tab/AdvancedChatControls.tsx
 msgid "Show saved media in expression autocomplete"
 msgstr "Afișează media salvată în completarea automată a expresiilor"
+
+#. Toggle label in the mobile video settings bottom sheet. Controls whether screen share previews are shown in the grid.
+#: src/features/voice/components/bottomsheets/VoiceSettingsBottomSheets.tsx
+#: src/features/voice/components/VoiceSettingsMenus.tsx
+msgid "Show screen share previews"
+msgstr ""
 
 #. Short label for an advanced message input preference.
 #. Short label in the channel and chat textarea plus menu. Keep it concise.
@@ -35490,8 +35510,10 @@ msgstr "Selectare dimensiune"
 msgid "Skin tone"
 msgstr "Ton de piele"
 
+#. Button on the date of birth step, shown only when the instance lets people skip it. Closes the step without a date of birth, and it is not shown again.
 #. Creates the private channel without adding anyone in the channel create modal.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
+#: src/features/auth/components/date_of_birth/DateOfBirthGate.tsx
 #: src/features/channel/components/modals/ChannelCreateModal.tsx
 #: src/features/user/components/settings_utils/search_index/ChatSettingsIndex.ts
 msgid "Skip"
@@ -35659,7 +35681,7 @@ msgstr "Modul lent este activ ({remaining})"
 #. Short label in the composer slowmode indicator when the reader is free to send. Keep it concise.
 #: src/features/channel/components/SlowmodeIndicator.tsx
 msgid "Slowmode is enabled"
-msgstr "Modul lent este activat"
+msgstr "Mod lent activat"
 
 #. Modal body shown when slowmode blocks sending a message. {minutes} and {seconds} are the two parts of the remaining wait.
 #: src/features/slowmode/components/alerts/SlowmodeRateLimitedModal.tsx
@@ -36035,18 +36057,6 @@ msgstr "Calitatea sursei"
 msgid "Sourcemaps"
 msgstr "Hărți sursă"
 
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "South Carolina"
-msgstr "Carolina de Sud"
-
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "South Dakota"
-msgstr "Dakota de Sud"
-
 #. Keyboard shortcut keycap label for the spacebar. Use a compact key name.
 #: src/features/input/utils/KeybindUtils.ts
 #: src/features/ui/keybind_hint/KeybindHint.tsx
@@ -36124,29 +36134,12 @@ msgstr "Citire mesaje"
 msgid "Speak now. Press Stop when you are done, and you can trim the recording afterwards."
 msgstr "Vorbește acum. Apasă „Oprește” când ai terminat. Poți decupa înregistrarea după aceea."
 
-#. Button for a stage moderator in the audience that puts them on stage right away.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Speak on stage"
-msgstr ""
-
 #. Fallback speaker label in the voice settings menu when the OS does not report a device name.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
-#. Status in the voice panel while you are on stage and can talk.
 #: src/features/user/components/settings_utils/section_registry/VoiceVideoSections.ts
-#: src/features/voice/utils/StageMessageDescriptors.ts
 #: src/features/voice/utils/VoiceSharedMessageDescriptors.ts
 msgid "Speaker"
 msgstr "Difuzor"
-
-#. Heading above the people who can talk in a stage channel.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Speakers"
-msgstr ""
-
-#. Body of the confirmation dialog before a moderator ends a live stage, when the moderator cannot disconnect people.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Speakers move to the audience and nobody is disconnected."
-msgstr ""
 
 #. Short label in the markdown tab. Keep it concise.
 #: src/features/user/components/modals/tabs/component_gallery_tab/MarkdownTab.tsx
@@ -36363,11 +36356,6 @@ msgstr ""
 msgid "Stage started"
 msgstr ""
 
-#. Label of the topic field in the start stage and edit topic dialogs.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Stage topic"
-msgstr ""
-
 #. Activity log action filter option for live stages whose topic was changed.
 #: src/features/app/config/AuditLogConstants.ts
 msgid "Stage updated"
@@ -36488,6 +36476,11 @@ msgstr "Inițiezi apelul în modul P2P?"
 msgid "Start in the tray instead of opening the window when launched at login"
 msgstr "Pornește în bara de sistem, fără să deschidă fereastra, când aplicația se lansează la conectarea în sistem"
 
+#. Button that closes the dialog shown the first time someone joins a stage channel.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Start listening"
+msgstr "Începe să asculți"
+
 #: src/features/user/components/modals/tabs/components/MicTestSection.tsx
 msgid "Start mic test"
 msgstr "Pornește testul microfonului"
@@ -36532,11 +36525,6 @@ msgstr "Începe partajarea"
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Start speaking"
 msgstr "Începe citirea"
-
-#. Button for stage moderators that starts a live stage in a stage channel.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Start stage"
-msgstr ""
 
 #. Button in the dialog offering to start a call in peer-to-peer mode. Starts an ordinary call that goes through a server instead.
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
@@ -37810,12 +37798,6 @@ msgstr "Invitațiile temporare necesită o conexiune activă. Verifică-ți cone
 msgid "Temporary membership"
 msgstr "Membru temporar"
 
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Tennessee"
-msgstr "Tennessee"
-
 #. Developer control label for the terms-acceptance banner.
 #: src/features/devtools/components/NagbarControls.ts
 msgid "Terms acceptance nagbar"
@@ -37829,12 +37811,6 @@ msgstr "Termeni și condiții"
 #: src/features/user/components/settings_utils/search_index/EmbedDebuggerIndex.ts
 msgid "Test URL unfurls and rendered embeds"
 msgstr "Testează extinderea URL-urilor și încorporările redate"
-
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Texas"
-msgstr "Texas"
 
 #. Channel type chip label for a text channel.
 #. Channel type option in the create channel modal.
@@ -38182,6 +38158,11 @@ msgstr "Fișierul a fost mutat sau șters."
 msgid "The file you're trying to upload exceeds the maximum size limit of {maxSizeFormatted}."
 msgstr "Fișierul pe care încerci să-l încarci depășește limita maximă de {maxSizeFormatted}."
 
+#. Helper text under "Images and videos in 18+ channels show without the blur" in the sensitive content settings.
+#: src/features/user/components/modals/tabs/privacy_safety_tab/AgeRangeSection.tsx
+msgid "The Fluxer app sent us the age on your Apple or Google account, and it says you're an adult, so you don't have to click each image or video to show it. This doesn't change your date of birth."
+msgstr "Aplicația Fluxer ne-a trimis vârsta din contul tău Apple sau Google, iar conform acesteia ești adult, așa că nu trebuie să dai clic pe fiecare imagine sau videoclip ca să le afișezi. Data ta de naștere rămâne neschimbată."
+
 #. Setup wizard body explaining the push relay.
 #: src/features/app/components/setup/SetupPolicySteps.tsx
 msgid "The Fluxer apps for iOS and Android get notifications through a push relay that Fluxer runs, which passes them to Apple and Google. To use it, you accept the push relay privacy notice."
@@ -38486,6 +38467,11 @@ msgstr "Sistemul i-a acordat rolul {role} lui {target}"
 msgid "The system removed the role {role} from {target}"
 msgstr "Sistemul a eliminat rolul {role} de la {target}"
 
+#. Error under the stage topic field when the topic is empty or only spaces.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "The topic cannot be empty."
+msgstr "Subiectul nu poate fi gol."
+
 #. Describes a CSS attribute in the "Reference" tab of the quick CSS editor. DEFAULT and REPLY are attribute values and stay in English.
 #: src/features/theme_settings/editor/AppSelectors.ts
 msgid "The type of a message, such as DEFAULT or REPLY."
@@ -38719,6 +38705,11 @@ msgstr "Aceste atribute nu se schimbă între actualizările Fluxer."
 msgid "They"
 msgstr "Ei"
 
+#. Helper text under the Mention everyone in this community checkbox in the go live dialog.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "They get a notification when you go live."
+msgstr "Toți primesc o notificare când intri în direct."
+
 #. Title of the error modal shown when a voice moderation action targets someone no longer in voice.
 #: src/features/app/components/alerts/VoiceMemberModerationFailedModal.tsx
 msgid "They left the call"
@@ -38900,6 +38891,11 @@ msgstr "Această categorie este marcată pentru conținut matur și poate conți
 msgid "This category no longer exists. It may have already been deleted."
 msgstr "Această categorie nu mai există. Este posibil să fi fost deja ștearsă."
 
+#. Note in the category create modal when the community is 18+ and the new category follows it.
+#: src/features/channel/components/modals/CategoryCreateModal.tsx
+msgid "This category will be 18+, same as the community. You can change this in the category settings."
+msgstr "Această categorie va fi 18+, la fel ca comunitatea. Poți schimba asta în setările categoriei."
+
 #. Channel details bottom sheet label or action (channel type, settings, toast, confirmation, or notification option).
 #. Generic fallback token used inside a wider delete confirmation string.
 #. Short label in the channel duplicate modal. Keep it concise.
@@ -38930,7 +38926,7 @@ msgstr "Acest canal nu are încă linkuri de invitație. Creează unul pentru a 
 #. Warning in the follow announcement channel dialog when the followed channel has a content warning.
 #: src/features/channel/components/modals/ChannelFollowModal.tsx
 msgid "This channel has a content warning. Updates can only go to mature channels or channels with a content warning."
-msgstr ""
+msgstr "Acest canal are un avertisment privind conținutul. Actualizările pot fi trimise doar către canale destinate adulților sau către canale care au un avertisment privind conținutul."
 
 #. Error shown when enabling the camera is rejected because the channel already has the maximum number of users sharing video. {voiceChannelCameraUserLimit} is the configured cap.
 #: src/features/voice/engine/media_engine_facade/shared.ts
@@ -38967,6 +38963,16 @@ msgstr "Acest canal este sincronizat cu categoria părinte <0>{0}</0>."
 #: src/features/app/components/alerts/ChannelDeleteFailedModal.tsx
 msgid "This channel no longer exists. It may have already been deleted."
 msgstr "Acest canal nu mai există. Este posibil să fi fost deja șters."
+
+#. Note in the channel create modal when the new channel is created in a category that is 18+. {categoryName} is the category name chosen by the community.
+#: src/features/channel/components/modals/ChannelCreateModal.tsx
+msgid "This channel will be 18+, same as the {categoryName} category. You can change this in the channel settings."
+msgstr "Acest canal va fi 18+, la fel ca categoria {categoryName}. Poți schimba asta în setările canalului."
+
+#. Note in the channel create modal when the community is 18+ and the new channel follows it.
+#: src/features/channel/components/modals/ChannelCreateModal.tsx
+msgid "This channel will be 18+, same as the community. You can change this in the channel settings."
+msgstr "Acest canal va fi 18+, la fel ca comunitatea. Poți schimba asta în setările canalului."
 
 #. Problem shown in the quick CSS editor on a generated class name. [data-flx] is CSS code and stays in English.
 #: src/features/theme_settings/editor/CssLint.ts
@@ -39025,11 +39031,6 @@ msgstr "Această comunitate nu are încă linkuri de invitație. Accesează un c
 #: src/features/guild/components/modals/guild_tabs/GuildWebhooksTab.tsx
 msgid "This community doesn't have any webhooks yet. Go to {channelWebhooksSettingsPath} to create one."
 msgstr "Această comunitate nu are încă niciun webhook. Accesează {channelWebhooksSettingsPath} pentru a crea unul."
-
-#. Warning in the Explore tab in community settings. 'Mature content' is the label of the setting in the Moderation tab.
-#: src/features/guild/components/modals/guild_tabs/GuildDiscoveryTab.tsx
-msgid "This community has \"Mature content\" turned on, so it isn't shown in Explore."
-msgstr "Această comunitate are activat „Conținut matur”, așa că nu apare în Explorează."
 
 #. Invite page notice shown when community admins have paused invites.
 #: src/features/invite/utils/InviteMessageDescriptors.ts
@@ -39098,10 +39099,8 @@ msgstr "Această conexiune a fost verificată."
 msgid "This connection has not been verified."
 msgstr "Această conexiune nu a fost verificată."
 
-#. Channel overview settings tab label, control, or validation message (name, topic, slowmode, voice region, mature content gate).
 #. Label in the content warning utils helper. Keep the tone plain and specific.
 #. Placeholder example shown in the custom content warning textarea in the community moderation settings tab.
-#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/MatureContentSection.tsx
 #: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
 #: src/features/messaging/utils/ContentWarningUtils.ts
 msgid "This contains sensitive content."
@@ -39384,7 +39383,7 @@ msgstr "Acesta este un sticker personalizat dintr-o comunitate."
 #. Warning in the follow announcement channel dialog when the followed channel is a mature channel.
 #: src/features/channel/components/modals/ChannelFollowModal.tsx
 msgid "This is a mature channel. Updates can only go to mature channels."
-msgstr ""
+msgstr "Acesta este un canal cu conținut explicit. Actualizările pot fi trimise doar către canalele cu conținut explicit."
 
 #. Error message in the inputs tab.
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabInputsTab.tsx
@@ -39758,14 +39757,9 @@ msgstr "Această cerere de conectare a expirat sau a fost anulată în aplicați
 msgid "This stage can't be joined from this connection yet. Reload Fluxer and try again."
 msgstr ""
 
-#. Shown in a stage channel for a few minutes after the live stage ended.
+#. Shown under the stage channel in the channel list for a few minutes after a live stage ended, and briefly in the voice panel spot when the end disconnected you.
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "This stage has ended"
-msgstr ""
-
-#. Shown in the speakers section to people still in a stage channel for a few minutes after the live stage ended.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "This stage has ended."
 msgstr ""
 
 #. Shown in a stage channel when no stage is live. A stage is a live event where a few speakers talk to an audience.
@@ -39777,6 +39771,11 @@ msgstr ""
 #: src/features/voice/engine/media_engine_facade/shared.ts
 msgid "This stage is full right now. Try again in a little while."
 msgstr ""
+
+#. Status of the card at the top of the channel list while a stage in this community is live. Read by screen readers. On screen a green dot next to the topic shows it.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "This stage is live"
+msgstr "Această scenă este în direct"
 
 #. Toast shown when a stage action needs a live stage, for example when the stage ended or has not started yet.
 #: src/features/voice/commands/StageCommands.ts
@@ -40135,7 +40134,7 @@ msgstr "Timeout aplicat pentru {targetUserTag}"
 #: src/features/moderation/components/modals/TimeoutMemberModal.tsx
 #: src/features/moderation/utils/ModerationMessageDescriptors.ts
 msgid "Timeout"
-msgstr "Timeout"
+msgstr "Pune pe pauză"
 
 #. Label above the timeout duration dropdown in the timeout-member modal.
 #: src/features/moderation/components/modals/TimeoutMemberModal.tsx
@@ -40209,6 +40208,16 @@ msgstr "Pentru a crea un webhook, deschide <0>{channelWebhooksSettingsPath}</0>.
 msgid "To let people in, make an invite link in the admin panel."
 msgstr "Ca să lași oamenii să intre, creează un link de invitație în panoul de administrare."
 
+#. Hint under an inherited content warning in channel settings. {categoryName} is the category name.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/ContentWarningSection.tsx
+msgid "To remove it, turn it off in the {categoryName} category."
+msgstr "Ca să îl elimini, dezactivează-l în categoria {categoryName}."
+
+#. Hint under an inherited content warning in channel or category settings.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/ContentWarningSection.tsx
+msgid "To remove it, turn it off in the community settings."
+msgstr "Ca să îl elimini, dezactivează-l în setările comunității."
+
 #. Description of the account settings row for single sign-on in the desktop app, which cannot connect it. providerName is the provider name typed by the admin.
 #: src/features/user/components/modals/tabs/account_security_tab/SsoConnectRow.tsx
 msgid "To sign in to this account with {providerName}, connect it in the web app in a browser."
@@ -40217,6 +40226,11 @@ msgstr "Ca să te conectezi la acest cont cu {providerName}, conectează-l în a
 #: src/features/guild/components/modals/GuildOwnershipWarningModal.tsx
 msgid "To transfer ownership, go to {generalSettingsPath} and use the transfer ownership option."
 msgstr "Pentru a transfera proprietatea, accesează {generalSettingsPath} și folosește opțiunea de transfer al proprietății."
+
+#. Second sentence of the network blocked screen when the network is on a list of networks the instance does not accept. productName is the app name.
+#: src/features/auth/flow/AccountRestrictionScreen.tsx
+msgid "To use {productName}, connect from another network."
+msgstr "Ca să folosești {productName}, treci pe o altă rețea."
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/NotificationsSections.ts
@@ -40420,6 +40434,11 @@ msgstr "Sus"
 #: src/features/user/components/modals/tabs/component_gallery_tab/OverlaysTab.tsx
 msgid "Top tooltip"
 msgstr "Sfat ecran sus"
+
+#. Label of the topic field in the start stage and edit topic dialogs.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Topic"
+msgstr "Subiect"
 
 #. Label of the input in channel settings where a moderator writes the channel description shown in the channel header. Not an agenda item or a subject line.
 #: src/features/channel/components/modals/channel_tabs/channel_overview_tab/ChannelOverviewTopicEditor.tsx
@@ -40837,6 +40856,11 @@ msgstr "Oprește streamul dispozitivului"
 msgid "Turn off DMs between members who aren't friends"
 msgstr "Dezactivează DM-urile între membrii care nu sunt prieteni"
 
+#. Button and tooltip in the stage call controls and the voice panel that turns off the background music of a stage. The music plays while you wait for the stage to start. Only affects the person who clicks it, until they leave the stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Turn off music"
+msgstr "Oprește muzica"
+
 #. Voice menu action that ends the current user screen share.
 #: src/features/ui/action_menu/items/voice_participant_menu_data/shared.ts
 msgid "Turn off stream"
@@ -40854,10 +40878,8 @@ msgstr "Dezactivează pictograma colorată din bara de sistem ca să alegi o cul
 
 #. Button that turns on the Operator Pass that comes with Visionary, in profile settings and at the bottom of its dialog. Nothing is bought.
 #. Nagbar button that applies quick CSS and saved themes again.
-#. Security settings: confirm button for turning on passkey-based two-factor authentication.
 #: src/features/app/components/layout/app_layout/nagbars/CustomCssOffNagbar.tsx
 #: src/features/premium/components/operator_pass/OperatorPassVisionaryModal.tsx
-#: src/features/user/components/modals/tabs/account_security_tab/SecurityTab.tsx
 msgid "Turn on"
 msgstr "Activează"
 
@@ -40894,6 +40916,11 @@ msgstr "Pornește camera"
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Turn on custom CSS"
 msgstr "Activează CSS-ul personalizat"
+
+#. Button and tooltip in the stage call controls and the voice panel that turns the background music of a stage back on. Only affects the person who clicks it, until they leave the stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Turn on music"
+msgstr "Pornește muzica"
 
 #. Label for the main streaming privacy settings toggle.
 #: src/features/user/components/modals/tabs/appearance_tab/StreamerModeTab.tsx
@@ -41027,6 +41054,11 @@ msgstr "Autentificarea în doi pași a fost dezactivată"
 #: src/features/auth/components/modals/MfaTotpEnableModal.tsx
 msgid "Two-factor authentication enabled"
 msgstr "Autentificarea în doi pași a fost activată"
+
+#. Title of the error modal shown when the passkey check before turning on passkey-based two-factor authentication did not finish, so nothing changed.
+#: src/features/user/components/modals/tabs/account_security_tab/SecurityTab.tsx
+msgid "Two-factor authentication is still off"
+msgstr "Autentificarea în doi pași este încă dezactivată"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/AccountSecurityIndex.ts
@@ -41645,11 +41677,6 @@ msgstr "Scoate favoritele de pe silențios"
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Unmute microphone"
 msgstr "Activează microfonul"
-
-#. Button for a stage listener that turns the stage sound back on for them.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Unmute stage"
-msgstr ""
 
 #. Action that unmutes a thread.
 #: src/features/threads/utils/ThreadMessageDescriptors.ts
@@ -42458,6 +42485,16 @@ msgstr "Folosește tema întunecată în toată aplicația"
 msgid "Use default"
 msgstr "Folosește valoarea implicită"
 
+#. Switch label in category settings when the community already shows a content warning. Turning it on gives this category its own warning text.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/ContentWarningSection.tsx
+msgid "Use different text in this category"
+msgstr "Folosește alt text în această categorie"
+
+#. Switch label in channel settings when the category or community already shows a content warning. Turning it on gives this channel its own warning text.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/ContentWarningSection.tsx
+msgid "Use different text in this channel"
+msgstr "Folosește alt text în acest canal"
+
 #. Switch label on Linux. When on, the app reads keyboard devices directly for system-wide shortcuts. Not related to the "Direct input" voice processing profile.
 #: src/features/user/components/modals/tabs/components/SystemShortcutsSection.tsx
 msgid "Use direct input device access"
@@ -42526,6 +42563,11 @@ msgstr "Folosește tema luminoasă"
 #: src/features/user/utils/UserMessageDescriptors.ts
 msgid "Use native title bar"
 msgstr "Folosește bara de titlu nativă"
+
+#. Security settings: confirm button for turning on passkey-based two-factor authentication. It opens the passkey prompt, and two-factor turns on once the passkey works.
+#: src/features/user/components/modals/tabs/account_security_tab/SecurityTab.tsx
+msgid "Use passkey"
+msgstr "Folosește cheia de acces"
 
 #. Security settings: confirmation modal title for turning on passkey-based two-factor authentication.
 #: src/features/user/components/modals/tabs/account_security_tab/SecurityTab.tsx
@@ -42892,12 +42934,6 @@ msgstr "Se folosește starea reală"
 msgid "Using actual verification state"
 msgstr "Se folosește starea reală de verificare"
 
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Utah"
-msgstr "Utah"
-
 #. Short label in the connection add connection modal.
 #: src/features/connection/components/modals/AddConnectionModal.tsx
 msgid "Value"
@@ -43055,12 +43091,6 @@ msgstr "Se verifică fișierele…"
 msgid "Verifying your reset link…"
 msgstr "Se verifică linkul de resetare…"
 
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Vermont"
-msgstr "Vermont"
-
 #. Field label in the theme details modal in Settings > Themes.
 #: src/features/theme_settings/components/ThemeDetailsModal.tsx
 msgid "Version"
@@ -43079,6 +43109,12 @@ msgstr "Vibranță"
 #: src/features/expressions/utils/FavoriteMemeUtils.ts
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
 #: src/features/voice/components/media_player/components/VideoPlayer.tsx
+msgid "Video"
+msgstr "Video"
+
+#. Short label on the camera button in the voice panel at the bottom of the channel list, in a stage channel.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgctxt "stage-voice-panel"
 msgid "Video"
 msgstr "Video"
 
@@ -43425,16 +43461,15 @@ msgstr "Spectatorul se alătură streamului"
 msgid "Viewer leaves stream"
 msgstr "Spectatorul părăsește streamul"
 
+#. Button on the stage card at the top of the channel list, shown as unavailable while the stage screen is open, you are not connected to it and there is nothing to do.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Viewing this stage"
+msgstr "Vizualizezi această scenă"
+
 #. Color name. Names a suggested theme color in the setup wizard branding step and is read out by screen readers.
 #: src/features/app/components/setup/SetupBrandingFields.tsx
 msgid "Violet"
 msgstr "Violet"
-
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Virginia"
-msgstr "Virginia"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/AccessibilitySections.ts
@@ -43780,6 +43815,11 @@ msgstr "Se așteaptă expirarea modului lent în {forwardChannelDisplayName}."
 msgid "Waiting for slowmode in one or more selected channels to expire."
 msgstr "Se așteaptă expirarea modului lent în unul sau mai multe canale selectate."
 
+#. Title of the screen shown in a stage channel before a moderator starts the stage. Also the status of the card at the top of the channel list for screen readers, and the line under the stage channel in the channel list, while you are in a stage that has not started.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Waiting for the stage to start"
+msgstr "Se așteaptă începerea scenei"
+
 #. Shown in the speakers section to listeners who joined a stage that has not started yet.
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Waiting for the stage to start."
@@ -43812,11 +43852,12 @@ msgstr "Reactivare"
 msgid "Warning"
 msgstr "Avertisment"
 
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Washington"
-msgstr "Washington"
+#. Label of the content warning text field in channel, category and community settings.
+#. Label of the content warning text field in channel, category and community settings.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/ContentWarningSection.tsx
+#: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
+msgid "Warning text"
+msgstr "Textul avertismentului"
 
 #. Compact button label on a participant tile. Joins / opens the remote screen share.
 #: src/features/voice/components/voice_participant_tile/shared.ts
@@ -43977,30 +44018,30 @@ msgstr "Nu am putut citi fișierul CSS."
 msgid "We couldn't read this theme. It may be corrupted or invalid."
 msgstr "Nu am putut citi această temă. Poate fi coruptă sau nevalidă."
 
-#. Error shown when removing the mature content unlock from the Fluxer app fails.
+#. Error shown when removing the age from the Apple or Google account fails.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/AgeRangeSection.tsx
-msgid "We couldn't remove the app unlock. Please try again."
-msgstr ""
+msgid "We couldn't remove the age we got from Apple or Google. Please try again."
+msgstr "Nu am putut elimina vârsta primită de la Apple sau Google. Încearcă din nou."
 
 #. Error message after saving a theme failed in Settings > Themes or the quick CSS editor window.
 #: src/features/theme_settings/utils/ThemeSettingsErrorModal.ts
 msgid "We couldn't save that theme."
 msgstr "Nu am putut salva tema respectivă."
 
-#. Body of the confirmation shown before removing the mature content unlock from the Fluxer app for iPhone, iPad or Android. App Attest is an Apple product name and stays in English.
+#. Body of the dialog shown before removing the age that the Fluxer app for iPhone, iPad or Android sent from the Apple or Google account. App Attest is an Apple product name and stays in English.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/AgeRangeSection.tsx
-msgid "We delete what your Apple or Google account shared, the time we got it and the App Attest keys for your Apple devices. If this is how you unlocked mature content, 18+ content in the UK and Brazil stays locked until you unlock it again in the app. The app may unlock it again later if your Apple or Google account still shares this with Fluxer."
-msgstr ""
+msgid "We delete what your Apple or Google account shared, the time we got it and the App Attest keys for your Apple devices. Images and videos in 18+ channels may start blurred again, and you can still click one to show it. The Fluxer app may send the age again later if your Apple or Google account still shares it with Fluxer."
+msgstr "Ștergem ce a partajat contul tău Apple sau Google, momentul în care l-am primit și cheile App Attest pentru dispozitivele tale Apple. Imaginile și videoclipurile din canalele 18+ pot apărea din nou estompate, dar le poți afișa în continuare cu un clic. Aplicația Fluxer poate trimite din nou vârsta mai târziu, dacă contul tău Apple sau Google încă o partajează cu Fluxer."
 
 #. Modal body for existing-subscription block. Directs the user to the billing portal and addresses the just-paid race case. Keep plain and reassuring.
 #: src/features/app/components/dialogs/components/plutonium/hooks/useCheckoutActions.tsx
 msgid "We found an existing {premiumProductFullName} subscription for this account. Manage it in the secure billing portal to update payment details or check renewal status. If you just paid, wait a minute and reopen this page."
 msgstr "Am găsit un abonament {premiumProductFullName} existent pentru acest cont. Gestionează-l în portalul de facturare securizat pentru a actualiza detaliile de plată sau a verifica starea reînnoirii. Dacă tocmai ai plătit, așteaptă un minut și redeschide această pagină."
 
-#. Nagbar body announcing a price cut to people in Brazil who do not have a paid subscription. {premiumProductName} is the short paid product name. {monthlyPrice} and {yearlyPrice} are currency amounts already formatted and localized by code; never write an amount into the translation. Keep the tone calm and plain.
+#. Nagbar body announcing a price cut to people in one country who do not have a paid subscription. {premiumProductName} is the short paid product name. {country} is a country name already localized by code in the reader's language, so never translate it or write a country into the translation. The name comes in its basic form, so if your language changes country names after a word like in, phrase the sentence so the name can stay as it is. {monthlyPrice} and {yearlyPrice} are currency amounts already formatted and localized by code, so never write an amount into the translation. Keep the tone calm and plain.
 #: src/features/premium/config/PriceAnnouncementCampaign.ts
-msgid "We lowered the price of {premiumProductName} in Brazil. It is now {monthlyPrice} a month or {yearlyPrice} a year."
-msgstr "Am redus prețul pentru {premiumProductName} în Brazilia. Acum este {monthlyPrice} pe lună sau {yearlyPrice} pe an."
+msgid "We lowered the price of {premiumProductName} in {country}. It is now {monthlyPrice} a month or {yearlyPrice} a year."
+msgstr "Am redus prețul pentru {premiumProductName} în {country}. Acum este {monthlyPrice} pe lună sau {yearlyPrice} pe an."
 
 #. Text in the Operator Pass checkout dialog while the app waits for the payment. The payment page opened in the web browser, and the dialog changes by itself when the payment is done. This window means the checkout dialog in the app.
 #: src/features/premium/components/operator_pass/checkout/CheckoutWaitingStage.tsx
@@ -44395,12 +44436,6 @@ msgstr "Bun venit, {username}. Ne bucurăm să te avem alături."
 msgid "Welcome! Let's set up your profile"
 msgstr "Bun venit! Hai să îți configurăm profilul"
 
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "West Virginia"
-msgstr "Virginia de Vest"
-
 #. Accessible name of the slideshow on the left side of the Operator Pass checkout dialog, which shows what comes with the pass one slide at a time. Operator Pass is a product name and stays untranslated. Never use a word that means bonus, perks, gift, included or free.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcase.tsx
 msgid "What comes with the {operatorPassName}"
@@ -44436,11 +44471,6 @@ msgstr "Ce să includem"
 msgid "What to search for."
 msgstr "Ce să cauți."
 
-#. Placeholder of the topic field in the start stage dialog.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "What will you be talking about?"
-msgstr ""
-
 #. Informational overlay on your own screen-share tile while the shared screen or window sends no new frames, for example when it is static or minimised. Not an error.
 #: src/features/voice/components/VoiceParticipantTile.tsx
 msgid "What you're sharing isn't updating"
@@ -44464,6 +44494,11 @@ msgstr "Care este motivul raportului tău?"
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/sections/MessageHistoryThresholdContent.tsx
 msgid "When a custom threshold date is not set, members without the <0>{readMessageHistoryPermissionLabel}</0> permission cannot view any historical messages. They'll only see messages in real time as they arrive, and they'll disappear when they restart their clients."
 msgstr "Când nu este setată o dată limită personalizată, membrii fără permisiunea <0>{readMessageHistoryPermissionLabel}</0> nu pot vedea niciun mesaj din istoric. Vor vedea mesajele doar în timp real, pe măsură ce sosesc, și acestea vor dispărea când își repornesc aplicația."
+
+#. Line under No requests yet in the empty speaker requests panel for stage moderators.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "When a listener raises a hand, they show up here."
+msgstr "Ascultătorii care ridică mâna apar aici."
 
 #. Description text in the channel and chat active now sidebar.
 #: src/features/channel/components/active_now/ActiveNowSidebar.tsx
@@ -44624,6 +44659,16 @@ msgstr "Cine îți poate trimite mesaje"
 msgid "Who can message you?"
 msgstr "Cine îți poate trimite mesaje?"
 
+#. Label above the three 18+ choices in category settings.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/AgeRestrictionSection.tsx
+msgid "Who can open channels in this category"
+msgstr "Cine poate deschide canalele din această categorie"
+
+#. Label above the three 18+ choices in channel settings.
+#: src/features/channel/components/modals/channel_tabs/channel_overview_tab/AgeRestrictionSection.tsx
+msgid "Who can open this channel"
+msgstr "Cine poate deschide acest canal"
+
 #. Privacy > Profile privacy: section title.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/ProfilePrivacyTab.tsx
 msgid "Who can see your full profile"
@@ -44743,12 +44788,6 @@ msgstr ""
 #: src/features/guild/components/modals/LeaveConfirmModal.tsx
 msgid "Wipe every message you've sent here on the way out. Can't be undone."
 msgstr "Șterge toate mesajele trimise aici la plecare. Nu se poate anula."
-
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Wisconsin"
-msgstr "Wisconsin"
 
 #: src/features/user/components/modals/tabs/my_profile_tab/AvatarUploader.tsx
 msgid "With {PREMIUM_PRODUCT_NAME}, you can use animated avatars ({ANIMATED_AVATAR_FORMATS}) and profile banners, and unlock many other {PREMIUM_PRODUCT_NAME} perks."
@@ -44894,12 +44933,6 @@ msgstr "Scrie conținutul aici. Această zonă de text se extinde pe măsură ce
 msgid "Write your own CSS to change anything in the app. The editor stays open while you use the app, and your CSS never applies to the editor itself, so you can always fix CSS that breaks the app."
 msgstr "Scrie-ți propriul CSS ca să schimbi orice în aplicație. Editorul rămâne deschis cât timp folosești aplicația, iar CSS-ul tău nu se aplică niciodată editorului, așa că poți repara oricând un CSS care strică aplicația."
 
-#. US state name, shown next to the country name in the mature content gate.
-#: src/features/user/utils/UserGeo.ts
-msgctxt "us-state"
-msgid "Wyoming"
-msgstr "Wyoming"
-
 #. Short label in the authentication date of birth field. Keep the tone plain and specific.
 #: src/features/auth/flow/DateOfBirthField.tsx
 msgid "Year"
@@ -45016,10 +45049,25 @@ msgstr "Ai sunetul dezactivat"
 msgid "You are editing your per-community profile. This profile will only be visible in this community and will override your global profile."
 msgstr "Îți editezi profilul pentru această comunitate. Va fi vizibil doar în această comunitate și va avea prioritate față de profilul tău global."
 
+#. Text in the dialog shown the first time someone joins a stage channel, under the title. Raise hand is the name of the button that raises your hand.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "You are here to listen for now. Raise your hand if you want to say something, and a moderator can bring you up."
+msgstr "Deocamdată ești aici ca să asculți. Ridică mâna dacă vrei să spui ceva și un moderator te poate aduce pe scenă."
+
+#. Button on the stage card at the top of the channel list, shown as unavailable while you are connected to the stage as a listener, its screen is open and there is nothing to do.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "You are listening"
+msgstr "Asculți"
+
 #. Modal body for the mobile checkout confirmation. Explains that the user is leaving the app to pay.
 #: src/features/app/components/dialogs/components/plutonium/hooks/useCheckoutActions.tsx
 msgid "You are now navigating to {paymentProviderName} to complete the payment. Return to {productName} once you've completed it."
 msgstr "Te trimitem către {paymentProviderName} pentru a finaliza plata. Revino la {productName} după ce ai terminat."
+
+#. Button on the stage card at the top of the channel list, shown as unavailable while you are on stage, its screen is open and there is nothing to do.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "You are on stage"
+msgstr "Ești pe scenă"
 
 #. Session-dismissible nagbar identifying a non-stable official desktop app build. {releaseChannel} is development, staging, or canary. {productName} is the fixed official desktop product name, not the active instance name.
 #: src/features/app/components/layout/app_layout/nagbars/BuildEnvironmentNagbar.tsx
@@ -45112,7 +45160,7 @@ msgstr "Poți primi înapoi întreaga sumă de {amount} până la {date}."
 msgid "You can get the full {amount} back until {date}. This also ends your subscription right away."
 msgstr "Poți primi înapoi întreaga sumă de {amount} până la {date}. Acest lucru îți încheie și abonamentul imediat."
 
-#. Shown to listeners on a stage that has not started yet, above the Join stage button.
+#. Shown to listeners on a stage that has not started yet, above the Join button.
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "You can join now and wait."
 msgstr ""
@@ -45154,6 +45202,11 @@ msgstr "Poți alege o temă întunecată sau luminoasă și poți schimba culori
 #: src/features/forum/utils/ForumMessageDescriptors.ts
 msgid "You can pick up to {count} tags."
 msgstr "Poți alege până la {count} etichete."
+
+#. Tooltip and toast for the hand button of a stage listener while nobody has started the stage yet. Hands can only be raised in a live stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "You can raise your hand once the stage is live."
+msgstr "Poți ridica mâna după ce scena e live."
 
 #: src/features/app/components/dialogs/components/plutonium/RefundsSection.tsx
 msgid "You can refund again after {cooldownEndsOn}. Contact support for billing issues."
@@ -45527,21 +45580,6 @@ msgstr "Ai atins limita de {count, plural, one {# element media salvat} few {# e
 msgid "You have been banned from this community."
 msgstr "Ai fost banat din această comunitate."
 
-#. Desktop notification when a stage moderator invites you to speak. {channel} is the stage channel name and {topic} the stage topic.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "You have been invited to speak in {channel} about {topic}."
-msgstr ""
-
-#. Desktop notification when a stage moderator invites you to speak in a stage that has not started yet. {channel} is the stage channel name.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "You have been invited to speak in {channel}."
-msgstr ""
-
-#. Bar at the top of the app when a stage moderator invited you to speak. Next to it are Accept and Decline buttons.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "You have been invited to speak."
-msgstr ""
-
 #: src/features/channel/components/barriers/BarrierComponents.tsx
 msgid "You have blocked {username}. Unblock them to send messages."
 msgstr "Ai blocat utilizatorul {username}. Deblochează-l ca să îi poți trimite mesaje."
@@ -45591,6 +45629,11 @@ msgstr "Nu ai blocat încă pe nimeni."
 #: src/features/theme_settings/components/QuickCssSection.tsx
 msgid "You haven't written any quick CSS yet."
 msgstr "Nu ai scris încă niciun CSS rapid."
+
+#. Title of the dialog shown the first time someone joins a stage channel. They are listening with the mic off.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "You joined as a listener"
+msgstr "Ești în public"
 
 #. Intro copy in the keyboard navigation modal. {productName} is the app name.
 #: src/features/input/components/modals/KeyboardModeIntroModal.tsx
@@ -45735,11 +45778,6 @@ msgstr "Te conectezi cu acest nume de utilizator. Alege unul pe care ți-l vei a
 #: src/features/auth/components/modals/SudoSsoReauth.tsx
 msgid "You signed in to a different account. Sign in with the account you're using here."
 msgstr "Te-ai conectat la alt cont. Conectează-te cu contul pe care îl folosești aici."
-
-#. Helper text under "Mature content unlocked in the Fluxer app" in the sensitive content settings.
-#: src/features/user/components/modals/tabs/privacy_safety_tab/AgeRangeSection.tsx
-msgid "You unlocked mature content in the Fluxer app for iPhone, iPad or Android, where your Apple or Google account confirmed that you're an adult. This lets you see 18+ content in the UK and Brazil. It doesn't change your date of birth."
-msgstr ""
 
 #. Voice chat status tooltip for the current user. A moderator deafened them so they cannot hear voice chat.
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
@@ -46641,11 +46679,6 @@ msgstr "Kitul tău de recuperare"
 #: src/features/app/components/dialogs/components/plutonium/RefundsSection.tsx
 msgid "Your refund has been issued. It can take a few business days before you see the money."
 msgstr "Rambursarea ta a fost emisă. Pot trece câteva zile lucrătoare până când vezi banii."
-
-#. Short label in the region display names. Keep it concise.
-#: src/features/user/utils/UserGeo.ts
-msgid "your region"
-msgstr "regiunea ta"
 
 #. Plutonium subscription card text shown while a failed renewal payment is being retried. {graceDate} is a date already formatted and localized by code; never write a date into the translation.
 #: src/features/app/components/dialogs/components/plutonium/SubscriptionDescription.tsx

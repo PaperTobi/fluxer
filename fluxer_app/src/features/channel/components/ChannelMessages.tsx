@@ -45,16 +45,17 @@ import MessagesState from '@app/features/messaging/state/MessagingMessages';
 import {
 	type ChannelStreamItem,
 	createChannelStream,
+	getCollapsedGroupVersion,
 	getCollapsedMessageGroupKey,
 } from '@app/features/messaging/utils/MessageGroupingUtils';
 import {findMessageElement, getMessageSelector} from '@app/features/messaging/utils/MessageNodeSelectors';
-import LocalUserSpamOverride from '@app/features/moderation/state/LocalUserSpamOverride';
 import Navigation from '@app/features/navigation/state/Navigation';
 import SelectedChannel from '@app/features/navigation/state/SelectedChannel';
 import Permission from '@app/features/permissions/state/Permission';
 import {isDesktopLocalAppDocument} from '@app/features/platform/DesktopLocalAppRuntime';
 import {ComponentBus} from '@app/features/platform/utils/ComponentBus';
 import {useScrollManager} from '@app/features/platform/utils/ScrollManager';
+import {isChannelStartJumpTarget} from '@app/features/platform/utils/scroll_manager/shared';
 import * as ReadStateCommands from '@app/features/read_state/commands/ReadStateCommands';
 import ReadStates from '@app/features/read_state/state/ReadStates';
 import {shouldAutoAck} from '@app/features/read_state/utils/AutoAckPredicate';
@@ -722,7 +723,7 @@ const CachedMessages = observer(function CachedMessages({channel, allowAutoAck =
 			ReadStateCommands.clearStickyUnread(channel.id);
 		};
 	}, [channel.id]);
-	const spammerOverrideVersion = LocalUserSpamOverride.version;
+	const collapsedGroupVersion = getCollapsedGroupVersion();
 	const hideBlocked = AdvancedSettings.hideBlockedMessages;
 	const reconcilingSeededWindow = MessagesState.isReconcilingSeededWindow(channel.id);
 	const dividerMessageId = useHeldWhileReconciling(state.visualUnreadMessageId, reconcilingSeededWindow);
@@ -735,7 +736,7 @@ const CachedMessages = observer(function CachedMessages({channel, allowAutoAck =
 			treatSpam: true,
 			hideBlocked,
 		});
-	}, [channel, state.messages, state.messageVersion, dividerMessageId, spammerOverrideVersion, hideBlocked]);
+	}, [channel, state.messages, state.messageVersion, dividerMessageId, collapsedGroupVersion, hideBlocked]);
 	useEffect(() => {
 		const messages = state.messages;
 		if (!messages?.ready) {
@@ -751,7 +752,7 @@ const CachedMessages = observer(function CachedMessages({channel, allowAutoAck =
 		if (!messages?.ready || !messages.hasJumped || !messages.jumpHighlight || !messages.jumpDestinationId) {
 			return null;
 		}
-		return messages.jumpDestinationId !== channel.id ? messages.jumpDestinationId : null;
+		return isChannelStartJumpTarget(messages, messages.jumpDestinationId) ? null : messages.jumpDestinationId;
 	})();
 	const highlightedMessageId = immediateHighlightedMessageId ?? state.highlightedMessageId;
 	const collapsedMessageVisibility = useMemo(
@@ -770,7 +771,7 @@ const CachedMessages = observer(function CachedMessages({channel, allowAutoAck =
 				);
 			},
 		}),
-		[channel, state.messages, state.unblurredMessageId, state.messageVersion, spammerOverrideVersion],
+		[channel, state.messages, state.unblurredMessageId, state.messageVersion, collapsedGroupVersion],
 	);
 	const {canChat, canAttachFiles} = useMemo(
 		() => checkPermissions(channel),

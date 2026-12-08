@@ -50,7 +50,8 @@ import {
 } from '@app/api/enforcement/NetworkBlocks';
 import {hasHolderDeletionPending, liftSuspension} from '@app/api/enforcement/SuspensionState';
 import type {GuildRepository} from '@app/api/guild/repositories/GuildRepository';
-import {emitAdminAction} from '@app/api/infrastructure/activity/AccountChangeEvents';
+import {emitAdminAction as emitAdminActionActivity} from '@app/api/infrastructure/activity/AccountChangeEvents';
+import {emitAdminAction} from '@app/api/infrastructure/events/DomainEvents';
 import {Logger} from '@app/api/Logger';
 import {requireGrantedAdminACLs} from '@app/api/middleware/AdminMiddleware';
 import type {Guild} from '@app/api/models/Guild';
@@ -77,6 +78,7 @@ import {EnforcementDeletionStartedError} from '@fluxer/errors/src/domains/modera
 import {UnknownEnforcementDecisionError} from '@fluxer/errors/src/domains/moderation/UnknownEnforcementDecisionError';
 import {UnknownReportError} from '@fluxer/errors/src/domains/moderation/UnknownReportError';
 import {UnknownUserError} from '@fluxer/errors/src/domains/user/UnknownUserError';
+import type {GuildMemberProfileField} from '@fluxer/schema/src/domains/admin/AdminGuildSchemas';
 import type {ReportItemOutcome} from '@fluxer/schema/src/domains/admin/AdminSchemas';
 import type {UserProfileField} from '@fluxer/schema/src/domains/admin/AdminUserSchemas';
 import type {
@@ -94,9 +96,11 @@ type EnforcementSubject = {type: 'user'; user: User} | {type: 'guild'; guild: Gu
 
 type ContentRemoval = {type: 'messages'; entries: ReadonlyArray<MessageReference>} | {type: 'all_messages'};
 
+export type EnforcementProfileField = UserProfileField | 'custom_status' | `guild_${GuildMemberProfileField}`;
+
 interface ProfileReset {
-	fields: ReadonlyArray<UserProfileField>;
-	values: ReadonlyMap<UserProfileField, string>;
+	fields: ReadonlyArray<EnforcementProfileField>;
+	values: ReadonlyMap<EnforcementProfileField, string>;
 }
 
 interface RecordDecisionParams {
@@ -326,6 +330,13 @@ export class EnforcementDecisionService {
 			),
 			applyState,
 		);
+		if (subject.type === 'user') {
+			await this.deps.banManagementService.dropIpBlockExemptEmailForDecision(
+				subject.user,
+				decision.decision_id,
+				actor.adminUserId,
+			);
+		}
 		if (subject.type === 'user' && REVIEWING_KINDS.has(kind)) {
 			await this.clearReviewQueueFor(subject.user.id);
 		}
@@ -871,7 +882,8 @@ export class EnforcementDecisionService {
 				if (decision.kind === 'suspension') {
 					await liftSuspension(this.deps, user);
 					await this.deps.banManagementService.removeDecisionNetworkBlocks([decision.decision_id]);
-					await emitAdminAction(actorId, subjectId, 'unban');
+					await emitAdminActionActivity(actorId, subjectId, 'unban');
+					emitAdminAction(actorId, subjectId, 'unban');
 					return true;
 				}
 				if (user.deletionStartedAt) {
@@ -882,7 +894,8 @@ export class EnforcementDecisionService {
 				if (barsNewAccounts(decision.reason_code) && user.email) {
 					await this.deps.banManagementService.unbanEmail({email: user.email}, actorId, internalNote);
 				}
-				await emitAdminAction(actorId, subjectId, 'cancel_deletion');
+				await emitAdminActionActivity(actorId, subjectId, 'cancel_deletion');
+				emitAdminAction(actorId, subjectId, 'cancel_deletion');
 				return true;
 			}
 			case 'feature_limit': {

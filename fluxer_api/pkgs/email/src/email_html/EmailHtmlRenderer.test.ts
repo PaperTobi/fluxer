@@ -85,7 +85,7 @@ type Send = (service: EmailService, locale: string) => Promise<boolean>;
 const EMAILS: Array<[string, string | null, Send]> = [
 	[
 		'password_reset',
-		`https://web.example.com/reset#token=${TOKEN}`,
+		`https://web.example.com/reset/#token=${TOKEN}`,
 		(service, locale) => service.send('password_reset', USER, {resetToken: TOKEN}, locale),
 	],
 	[
@@ -405,6 +405,7 @@ const EMAILS: Array<[string, string | null, Send]> = [
 						pdf: {filename: 'Fluxer-DN-000011.pdf', content: new Uint8Array([1]), contentType: 'application/pdf'},
 					},
 					manageUrl: MANAGE_URL,
+					cancelUrl: null,
 				},
 				locale,
 			),

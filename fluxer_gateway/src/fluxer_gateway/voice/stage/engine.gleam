@@ -69,15 +69,22 @@ pub fn handle_call(
 ) -> #(Outcome, Result(Json, RpcError)) {
   let run = stage_env.start(state)
   let #(run, reply) = case call {
-    guild_state.InstancePut(instance, actor, promote_actor, update_only) ->
-      transition.instance_put(
-        run,
-        env,
-        instance,
-        actor,
-        promote_actor,
-        update_only,
-      )
+    guild_state.InstancePut(instance, actor, promote_actor, update_only) -> {
+      let #(run, reply) =
+        transition.instance_put(
+          run,
+          env,
+          instance,
+          actor,
+          promote_actor,
+          update_only,
+        )
+      let run =
+        dict.fold(run.state.audiences, run, fn(acc, channel, _) {
+          dirty.flush_counts_soon(acc, env, channel)
+        })
+      #(run, reply)
+    }
     guild_state.InstanceRemove(channel, instance_id, reason, disconnect_all) ->
       transition.instance_remove(
         run,
@@ -97,21 +104,30 @@ pub fn handle_call(
       actor_can_request:,
       actor_is_moderator: _,
       target_is_bot:,
-    ) ->
-      transition.update(
-        run,
-        env,
-        transition.Ask(
-          channel:,
-          target:,
-          actor:,
-          suppress:,
-          request:,
-          actor_can_mute:,
-          actor_can_request:,
-          target_is_bot:,
-        ),
+    ) -> {
+      let #(run, reply) =
+        transition.update(
+          run,
+          env,
+          transition.Ask(
+            channel:,
+            target:,
+            actor:,
+            suppress:,
+            request:,
+            actor_can_mute:,
+            actor_can_request:,
+            target_is_bot:,
+          ),
+        )
+      #(
+        run
+          |> dirty.flush_list_soon(env, channel)
+          |> dirty.flush_moderators_soon(env, channel)
+          |> dirty.flush_counts_soon(env, channel),
+        reply,
       )
+    }
     guild_state.ConfirmJoins(seen) -> sync.confirm(run, env, seen)
     guild_state.LeftBatch(seen) -> sync.left(run, env, seen)
     guild_state.SpeakerStates(channel) -> #(
@@ -217,7 +233,7 @@ pub fn move_member(
   case selected, target {
     [_, ..], None ->
       list.fold(selected, run, fn(acc, pair) {
-        join.leave(acc, env, pair.0, pair.1, True)
+        join.leave(acc, env, pair.0, pair.1, True, model.Departed)
       })
       |> moved
       |> Some
@@ -242,7 +258,7 @@ pub fn move_member(
                   True -> acc
                   False ->
                     acc
-                    |> join.leave(env, from, found, True)
+                    |> join.leave(env, from, found, True, model.Departed)
                     |> join.place(
                       env,
                       channel,
@@ -263,7 +279,7 @@ pub fn move_member(
           list.fold(selected, run, fn(acc, pair) {
             let #(from, found) = pair
             acc
-            |> join.leave(env, from, found, False)
+            |> join.leave(env, from, found, False, model.Departed)
             |> stage_env.emit(
               stage_env.OnVoice(fn(step, ctx) {
                 speaker.move_into_voice(step, ctx, found, channel)
@@ -542,7 +558,8 @@ fn recheck(run: Run, env: Env, channel: ChannelId, found: Listener) -> Run {
     stage_env.is_stage_channel(env, channel)
     && stage_env.can_join(env, found.user, channel)
   {
-    None, _ | _, False -> join.leave(run, env, channel, found, True)
+    None, _ | _, False ->
+      join.leave(run, env, channel, found, True, model.Departed)
     Some(_), True -> {
       let moderator = stage_env.is_moderator(env, found.user, channel)
       case moderator == found.moderator {

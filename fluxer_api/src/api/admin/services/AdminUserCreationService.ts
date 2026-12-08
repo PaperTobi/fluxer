@@ -10,12 +10,14 @@ import {createUserID, type UserID} from '@app/api/BrandedTypes';
 import {EMPTY_USER_ROW, type UserRow} from '@app/api/database/types/UserTypes';
 import {emitActivity} from '@app/api/infrastructure/activity/ActivityEvents';
 import type {DiscriminatorService} from '@app/api/infrastructure/DiscriminatorService';
+import {emitProductEvent} from '@app/api/infrastructure/events/ProductEvents';
 import {withAccountIdentitySetupLock} from '@app/api/instance/AccountIdentitySetupLock';
 import {instanceCollectsDateOfBirth} from '@app/api/instance/DateOfBirthCollectionCache';
 import {clearUsedSetupToken} from '@app/api/instance/SetupToken';
 import {getInstanceConfigRepository} from '@app/api/middleware/ServiceSingletons';
 import type {User} from '@app/api/models/User';
 import {UserSettings} from '@app/api/models/UserSettings';
+import {dateOfBirthDigest} from '@app/api/user/DateOfBirthDigest';
 import {reserveUsername, type UsernameReservation} from '@app/api/user/UniqueUsernames';
 import {DOB_DEFERRED_TRAIT} from '@app/api/user/UserTraits';
 import {EmailDeliveryStates} from '@fluxer/constants/src/AccountConfigConstants';
@@ -154,9 +156,15 @@ export class AdminUserCreationService {
 				invite_code: null,
 				flags: user.flags.toString(),
 				date_of_birth: user.dateOfBirth,
+				date_of_birth_digest: dateOfBirthDigest(user.dateOfBirth),
 			},
 			null,
 			user.id.toString(),
+		);
+		emitProductEvent(
+			'user.registered',
+			{user_id: user.id.toString(), method: 'admin', invite_code: null, username_user_chosen: true},
+			{naturalId: user.id.toString()},
 		);
 		if (email !== null && emailEnabled) {
 			await sendVerificationEmail(this.deps.apiContext, {user, email});

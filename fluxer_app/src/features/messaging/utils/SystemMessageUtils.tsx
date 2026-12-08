@@ -151,6 +151,7 @@ interface StringifyableMessage {
 	type: number;
 	content: string;
 	flags?: number;
+	mentionEveryone?: boolean;
 	author: {id: string};
 	mentions?: ReadonlyArray<{id: string}>;
 }
@@ -182,6 +183,16 @@ const STAGE_STARTED_DESCRIPTOR = msg({
 	message: '{username} started the stage.',
 	comment: 'Plain text of the system message posted when a stage starts without a topic.',
 });
+const STAGE_STARTED_WITH_TOPIC_MENTIONING_EVERYONE_DESCRIPTOR = msg({
+	message: '{username} started the stage {topic} and mentioned everyone.',
+	comment:
+		'Plain text of the system message posted when a stage starts and the person who started it chose to mention everyone in the community. {topic} is the stage topic.',
+});
+const STAGE_STARTED_MENTIONING_EVERYONE_DESCRIPTOR = msg({
+	message: '{username} started the stage and mentioned everyone.',
+	comment:
+		'Plain text of the system message posted when a stage without a topic starts and the person who started it chose to mention everyone in the community.',
+});
 const STAGE_ENDED_MESSAGE_DESCRIPTOR = msg({
 	message: '{username} ended the stage.',
 	comment: 'Plain text of the system message posted when a stage ends.',
@@ -199,12 +210,12 @@ const STAGE_ENDED_AUTOMATICALLY_WITH_TOPIC_DESCRIPTOR = msg({
 	comment: 'Plain text of the system message posted when a stage ends on its own. {topic} is the stage topic.',
 });
 const STAGE_SPEAKER_MESSAGE_DESCRIPTOR = msg({
-	message: '{username} is now a speaker.',
-	comment: 'Plain text of the system message posted when someone becomes a speaker in a stage.',
+	message: '{username} is now on stage.',
+	comment: 'Plain text of the system message posted when someone goes on stage in a stage channel.',
 });
 const STAGE_RAISE_HAND_MESSAGE_DESCRIPTOR = msg({
-	message: '{username} requested to speak.',
-	comment: 'Plain text of the system message posted when someone first asks to speak in a stage.',
+	message: '{username} raised a hand.',
+	comment: 'Plain text of the system message posted when someone raises a hand in a stage.',
 });
 const STAGE_TOPIC_MESSAGE_DESCRIPTOR = msg({
 	message: '{username} changed the stage topic to {topic}.',
@@ -283,6 +294,11 @@ export const SystemMessageUtils = {
 			case MessageTypes.THREAD_CREATED:
 				return i18n._(STARTED_A_THREAD_NAMED_DESCRIPTOR, {username, threadName: message.content});
 			case MessageTypes.STAGE_START:
+				if (message.mentionEveryone) {
+					return message.content
+						? i18n._(STAGE_STARTED_WITH_TOPIC_MENTIONING_EVERYONE_DESCRIPTOR, {username, topic: message.content})
+						: i18n._(STAGE_STARTED_MENTIONING_EVERYONE_DESCRIPTOR, {username});
+				}
 				return message.content
 					? i18n._(STAGE_STARTED_WITH_TOPIC_DESCRIPTOR, {username, topic: message.content})
 					: i18n._(STAGE_STARTED_DESCRIPTOR, {username});

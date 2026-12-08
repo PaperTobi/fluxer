@@ -34,7 +34,7 @@ Most guild events have a `guild_id`. [Guild Create](#guild-create), [Guild Sync]
 
 The session that made a change receives the Dispatch like any other session. The one exception is a guild-channel reaction, where the request's `session_id` excludes that session from [Message Reaction Add](#message-reaction-add) and [Message Reaction Remove](#message-reaction-remove).
 
-[Resume](/gateway/commands/#resume) replays every Dispatch except [Ready](#ready) and the following live-only events.
+[Resume](/gateway/commands/#resume) replays every Dispatch except [Ready](#ready) and the following live-only events:
 
 - [Guild Sync](#guild-sync)
 - [Guild Member List Update](#guild-member-list-update)
@@ -275,13 +275,16 @@ Fluxer closes the Gateway sessions of the old authentication session before it s
 
 ### <span id="rate-limited"></span>RATE_LIMITED
 
-A bot sent [Request Guild Members](/gateway/commands/#request-guild-members) for the full member list of a guild more than once in 30 seconds. Only the requesting session receives it.
+The Gateway refused a command because of a rate limit. Only the connection that sent it receives this.
+
+- Opcode `8`: a bot sent [Request Guild Members](/gateway/commands/#request-guild-members) for the full member list of a guild more than once in 30 seconds. The session stays open.
+- Opcode `2`: a bot Identify went over the [session start limit](/gateway/limits-and-rate-limits/#session-lifecycle). No session exists yet, so the payload has no `s`, and a close with `4008` follows. Wait at least `retry_after` before the next Identify.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| opcode | integer | The refused opcode, always `8` |
+| opcode | integer | The refused opcode, `8` or `2` |
 | retry_after | number | Seconds until you can retry |
-| meta | object | `guild_id`, plus `nonce` when the request had one |
+| meta | object | For opcode `8`, `guild_id`, plus `nonce` when the request had one. Empty for opcode `2` |
 
 ### <span id="user-update"></span>USER_UPDATE
 

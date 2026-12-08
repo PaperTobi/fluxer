@@ -11,7 +11,11 @@ import {requireGuildPermission} from '@app/api/guild/services/GuildMfaEnforcemen
 import {GuildMemberSearchIndexService} from '@app/api/guild/services/member/GuildMemberSearchIndexService';
 import {onGuildBanAdded} from '@app/api/guild/visits/GuildVisitLifecycle';
 import type {BanBy} from '@app/api/infrastructure/activity/Contract.generated';
-import {emitGuildMemberBanned, emitGuildMemberUnbanned} from '@app/api/infrastructure/activity/ModerationEvents';
+import {
+	emitGuildMemberBanned as emitGuildMemberBannedActivity,
+	emitGuildMemberUnbanned as emitGuildMemberUnbannedActivity,
+} from '@app/api/infrastructure/activity/ModerationEvents';
+import {emitGuildMemberBanned, emitGuildMemberUnbanned} from '@app/api/infrastructure/events/DomainEvents';
 import type {IGatewayService} from '@app/api/infrastructure/IGatewayService';
 import type {UserCacheService} from '@app/api/infrastructure/UserCacheService';
 import {Logger} from '@app/api/Logger';
@@ -186,7 +190,7 @@ export class GuildModerationService {
 			metadata,
 			changes: this.guildAuditLogService.computeChanges(null, this.serializeBanForAudit(ban)),
 		});
-		await emitGuildMemberBanned({
+		await emitGuildMemberBannedActivity({
 			guildId,
 			userId: targetId,
 			moderatorId: actorId,
@@ -195,6 +199,15 @@ export class GuildModerationService {
 			targetModerator,
 			bannedAt: ban.bannedAt,
 			expiresAt: ban.expiresAt,
+		});
+		emitGuildMemberBanned({
+			guildId,
+			userId: targetId,
+			moderatorId: actorId,
+			bannedAt: ban.bannedAt,
+			expiresAt: ban.expiresAt,
+			memberCount: guildBeforeBan?.memberCount ?? 0,
+			targetModerator,
 		});
 		await this.gatewayService.dispatchGuild({
 			guildId,
@@ -274,7 +287,8 @@ export class GuildModerationService {
 			throw InputValidationError.fromCode('user_id', ValidationErrorCodes.USER_IS_NOT_BANNED);
 		}
 		await this.guildRepository.deleteBan(guildId, targetId);
-		await emitGuildMemberUnbanned({guildId, userId: targetId, moderatorId: actorId, by});
+		await emitGuildMemberUnbannedActivity({guildId, userId: targetId, moderatorId: actorId, by});
+		emitGuildMemberUnbanned({guildId, userId: targetId, moderatorId: actorId});
 		await this.guildAuditLogService.record({
 			guildId,
 			userId: actorId,

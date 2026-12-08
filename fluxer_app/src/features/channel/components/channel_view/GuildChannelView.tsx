@@ -24,6 +24,7 @@ import {MatureContentChannelGate} from '@app/features/channel/components/MatureC
 import {VerificationBarrier} from '@app/features/channel/components/VerificationBarrier';
 import {useChannelPanelVisibility} from '@app/features/channel/hooks/useChannelPanelVisibility';
 import type {Channel} from '@app/features/channel/models/Channel';
+import ChannelChatReveal from '@app/features/channel/state/ChannelChatReveal';
 import Channels from '@app/features/channel/state/Channels';
 import DeveloperOptions from '@app/features/devtools/state/DeveloperOptions';
 import {ForumChannelView} from '@app/features/forum/components/ForumChannelView';
@@ -35,10 +36,13 @@ import * as NavigationCommands from '@app/features/navigation/commands/Navigatio
 import Permission from '@app/features/permissions/state/Permission';
 import {ComponentBus} from '@app/features/platform/utils/ComponentBus';
 import ReadStates from '@app/features/read_state/state/ReadStates';
+import {remFromPx} from '@app/features/theme/layout/RemFromPx';
 import {ThreadComposerArea} from '@app/features/threads/components/ThreadComposerArea';
 import {ThreadMembersPanel} from '@app/features/threads/components/ThreadMembersPanel';
 import {ThreadSplitView, useThreadPanelState} from '@app/features/threads/components/ThreadSidePanel';
+import ThreadPanelWidth from '@app/features/threads/state/ThreadPanelWidth';
 import {Button} from '@app/features/ui/button/Button';
+import {SidePanelResizeHandle} from '@app/features/ui/resizable_pane/SidePanelResizeHandle';
 import MobileLayout from '@app/features/ui/state/MobileLayout';
 import {Tooltip} from '@app/features/ui/tooltip/Tooltip';
 import {isPwaOnMobileOrTablet} from '@app/features/ui/utils/PwaUtils';
@@ -60,6 +64,7 @@ import {usePendingVoiceConnection} from '@app/features/voice/hooks/usePendingVoi
 import {getGuildVoiceCallExpansionKey} from '@app/features/voice/state/CompactVoiceCallHeight';
 import StageChannels from '@app/features/voice/state/StageChannels';
 import StagePanel from '@app/features/voice/state/StagePanel';
+import StageStartDraft from '@app/features/voice/state/StageStartDraft';
 import {
 	goBackFromMobileVoiceTextChatHistoryEntry,
 	isCurrentMobileVoiceTextChatHistoryEntry,
@@ -195,6 +200,31 @@ const StageChannelJoinEmptyState = observer(function StageChannelJoinEmptyState(
 	);
 });
 
+const StageSidePanel = observer(function StageSidePanel({
+	resizable,
+	children,
+}: {
+	resizable: boolean;
+	children: React.ReactNode;
+}) {
+	return (
+		<aside
+			className={clsx(styles.stagePanel, !resizable && styles.stagePanelFixed)}
+			style={resizable ? {width: remFromPx(ThreadPanelWidth.width)} : undefined}
+			data-flx="channel.channel-view.guild-channel-view.stage-panel"
+		>
+			{resizable && (
+				<SidePanelResizeHandle
+					width={ThreadPanelWidth.width}
+					onResize={ThreadPanelWidth.setWidth}
+					data-flx="channel.channel-view.guild-channel-view.stage-panel-resize-handle"
+				/>
+			)}
+			{children}
+		</aside>
+	);
+});
+
 export const GuildChannelView = observer(({channelId, guildId}: GuildChannelViewProps) => {
 	const channel = Channels.getChannel(channelId);
 	const guild = guildId ? Guilds.getGuild(guildId) : null;
@@ -215,7 +245,8 @@ export const GuildChannelView = observer(({channelId, guildId}: GuildChannelView
 		isVoiceChannel &&
 			connectedChannelId === channelId &&
 			(connectedGuildId ?? null) === (channel?.guildId ?? null) &&
-			room,
+			(room || channel?.isStage()) &&
+			!StageStartDraft.hidesStage(channelId),
 	);
 	const threadPanelState = useThreadPanelState(channel);
 	const threadPanelOpen = threadPanelState.thread != null || threadPanelState.createMessageId !== undefined;
@@ -251,11 +282,14 @@ export const GuildChannelView = observer(({channelId, guildId}: GuildChannelView
 	}, [startVoiceConnection]);
 	const voiceTextCallExpandedKey = getGuildVoiceCallExpansionKey(channelId);
 	const voiceTextUnreadCount = ReadStates.getUnreadCount(channelId);
-	const {isExpanded: isVoiceTextCallExpanded, setExpanded: setVoiceTextCallExpanded} = useCompactCallExpansionState({
-		storageKey: voiceTextCallExpandedKey,
-		defaultExpanded: true,
-		persistByDefault: !isMobileLayout,
-	});
+	const {isExpanded: isVoiceTextCallExpandedStored, setExpanded: setVoiceTextCallExpanded} =
+		useCompactCallExpansionState({
+			storageKey: voiceTextCallExpandedKey,
+			defaultExpanded: true,
+			persistByDefault: !isMobileLayout,
+		});
+	const chatRevealRequested = ChannelChatReveal.isRequested(channelId);
+	const isVoiceTextCallExpanded = isVoiceTextCallExpandedStored && !chatRevealRequested;
 	const {
 		voiceCallChromeRef,
 		isVoiceCallChromePinned,
@@ -335,6 +369,29 @@ export const GuildChannelView = observer(({channelId, guildId}: GuildChannelView
 		}
 		wasVoiceCallFullscreenViewOpenRef.current = showVoiceCallFullscreenView;
 	}, [handleOpenVoiceTextChat, showVoiceCallFullscreenView]);
+	useEffect(() => {
+		if (!chatRevealRequested) return;
+		ChannelChatReveal.consume(channelId);
+		if (!isVoiceChannel) return;
+		if (showVoiceCallFullscreenView) {
+			handleCloseVoiceCallFullscreenView();
+		}
+		if (isStageChannel && !isMobileLayout) {
+			StagePanel.open(channelId, 'chat');
+		} else if (isVoiceTextCallExpandedStored) {
+			handleOpenVoiceTextChat();
+		}
+	}, [
+		channelId,
+		chatRevealRequested,
+		handleCloseVoiceCallFullscreenView,
+		handleOpenVoiceTextChat,
+		isMobileLayout,
+		isStageChannel,
+		isVoiceChannel,
+		isVoiceTextCallExpandedStored,
+		showVoiceCallFullscreenView,
+	]);
 	useChannelPanelVisibility(channelId, isSearchPanelVisible);
 	useChannelPanelVisibility(channelId, isMemberListVisible && !isMobileLayout);
 	useEffect(() => {
@@ -526,7 +583,7 @@ export const GuildChannelView = observer(({channelId, guildId}: GuildChannelView
 			);
 		}
 		if (isStageChannel && !isMobileLayout) {
-			const stagePanel = StagePanel.get(channel.id);
+			const stagePanel = chatRevealRequested ? 'chat' : StagePanel.get(channel.id);
 			return (
 				<ChannelViewScaffold
 					className={clsx(styles.channelGridVoiceCallActive, styles.channelGridVoiceCallExpanded, styles.stageGrid)}
@@ -549,7 +606,10 @@ export const GuildChannelView = observer(({channelId, guildId}: GuildChannelView
 								/>
 							</div>
 							{stagePanel && (
-								<aside className={styles.stagePanel} data-flx="channel.channel-view.guild-channel-view.stage-panel">
+								<StageSidePanel
+									resizable={stagePanel === 'chat'}
+									data-flx="channel.channel-view.guild-channel-view.stage-side-panel"
+								>
 									{stagePanel === 'requests' ? (
 										<StageRequestsPanel
 											channel={channel}
@@ -569,7 +629,7 @@ export const GuildChannelView = observer(({channelId, guildId}: GuildChannelView
 											data-flx="channel.channel-view.guild-channel-view.stage-chat-panel"
 										/>
 									)}
-								</aside>
+								</StageSidePanel>
 							)}
 						</div>
 					}
